@@ -325,6 +325,11 @@ body.light{--mut:#5c5c74}
   .tr2,.lcard,.sc,.kb-card,.eis-card{break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.solpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.solchip{display:inline-flex;align-items:center;gap:6px;background:var(--s3);border:1px solid var(--bd);color:var(--txt);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.3}
+.solchip button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;padding:2px 4px;line-height:1}
+.solchip button:hover{color:var(--red)}
+.solpick .soladd{width:auto;flex:1 1 150px;min-width:0}
 </style>
 </head>
 <body>
@@ -805,7 +810,7 @@ body.light{--mut:#5c5c74}
         <div class="msect">Cambiar datos del caso</div>
         <div class="fgrid2" id="cambios-fgrid">
           <div class="fg">
-            <label class="fl">Cambiar tipo de solución</label>
+            <label class="fl">Tipos de solución <span style="color:var(--mut)">(puedes poner varios)</span></label>
             <select class="fsel" id="m-newsol"><option value="">— sin cambio —</option></select>
           </div>
           <div class="fg">
@@ -869,7 +874,7 @@ body.light{--mut:#5c5c74}
       </div>
       <div class="fgrid2">
         <div class="fg"><label class="fl">Líder asignado <span style="color:var(--mut)">(opcional)</span></label><select class="fsel" id="a-lid"></select></div>
-        <div class="fg"><label class="fl">Posible solución *</label><select class="fsel" id="a-sol" onchange="onSolucionChange()"></select></div>
+        <div class="fg"><label class="fl">Tipos de solución * <span style="color:var(--mut)">(puedes poner varios)</span></label><select class="fsel" id="a-sol" onchange="onSolucionChange()"></select></div>
 
       </div>
       <div class="fgrid2">
@@ -1001,7 +1006,7 @@ body.light{--mut:#5c5c74}
       </div>
       <div class="fg" style="margin-top:12px"><label class="fl">Radicado</label><input class="fi" id="edit-rad-input" placeholder="SC-XXXXX"></div>
       <div class="fg" style="margin-top:12px">
-        <label class="fl">Tipo de solución</label>
+        <label class="fl">Tipos de solución <span style="color:var(--mut)">(puedes poner varios)</span></label>
         <select class="fsel" id="edit-sol"></select>
       </div>
 
@@ -1333,6 +1338,48 @@ const SUBESTADOS=[
 ];
 
 const SOLUCIONES=['Derecho de petición','Concepto','Denuncia','Petición de información','Solicitud de conciliación'];
+
+const CLAUDIA_ID='penal';
+const CATALOGO_EDITABLE=false; // true = el equipo crea tipos y mensajes desde la app
+// ══════════════════════════════════════════
+//  TIPOS DE SOLUCIÓN (un caso puede tener varios: "Concepto + Demanda")
+// ══════════════════════════════════════════
+const SOL_SEP=' + ';
+function sols(v){return String(v||'').split(SOL_SEP).map(x=>x.trim()).filter(Boolean);}
+function tieneSol(c,tipo){return !!c&&sols(c.solucion).includes(tipo);}
+// Para estadísticas: un caso con dos tipos cuenta en los dos
+function porTipo(lista){return lista.flatMap(c=>{const s=sols(c.solucion);return (s.length?s:['Otro']).map(x=>({...c,solucion:x}));});}
+function montarSols(selId,valor){
+  const sel=document.getElementById(selId);if(!sel) return;
+  sel.style.display='none';
+  if(!document.getElementById('sp-'+selId)){const d=document.createElement('div');d.id='sp-'+selId;d.className='solpick';sel.after(d);}
+  ponerSols(selId,sols(valor),true);
+}
+function ponerSols(selId,lista,sinAviso){
+  const sel=document.getElementById(selId);if(!sel) return;
+  lista=[...new Set(lista)];
+  if(lista.length>1) lista=lista.filter(x=>x!=='Por definir');
+  if(!lista.length&&SOLUCIONES.includes('Por definir')) lista=['Por definir'];
+  const v=lista.join(SOL_SEP);
+  sel.innerHTML='<option value=""></option>'+[...new Set([...SOLUCIONES,...(v?[v]:[])])].map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  sel.value=v;
+  const resto=SOLUCIONES.filter(s=>!lista.includes(s)&&s!=='Por definir');
+  document.getElementById('sp-'+selId).innerHTML=
+    lista.map((s,i)=>`<span class="solchip">${esc(s)}${s==='Por definir'?'':`<button type="button" onclick="quitarSol('${selId}',${i})" aria-label="Quitar ${esc(s)}">✕</button>`}</span>`).join('')
+    +`<select class="fsel soladd" aria-label="Agregar tipo de solución" onchange="agregarSol('${selId}',this)">
+        <option value="">＋ ${lista.length&&lista[0]!=='Por definir'?'Agregar otro tipo':'Elegir tipo'}…</option>
+        ${resto.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+        ${CATALOGO_EDITABLE?'<option value="__nuevo">✨ Crear un tipo nuevo…</option>':''}
+      </select>`;
+  if(!sinAviso) sel.dispatchEvent(new Event('change'));
+}
+function agregarSol(selId,add){
+  const v=add.value;if(!v) return;
+  if(v==='__nuevo'){add.value='';abrirCat('solucion',null,nombre=>ponerSols(selId,[...sols(document.getElementById(selId).value),nombre]));return;}
+  ponerSols(selId,[...sols(document.getElementById(selId).value),v]);
+}
+function quitarSol(selId,i){const l=sols(document.getElementById(selId).value);l.splice(i,1);ponerSols(selId,l);}
+
 
 // Subestados que implican "el estudiante debe responder en 3 días"
 const ESPERA_EST = new Set([
@@ -1938,8 +1985,8 @@ function sw(name){
 function getEisenhowerCuadrant(c){
   const d=dias(c.fecha);
   const tipo=c.solucion||'';
-  const esDenuncia=tipo==='Denuncia';
-  const esContestacion=tipo==='Contestación de demanda';
+  const esDenuncia=sols(tipo).includes('Denuncia');
+  const esContestacion=sols(tipo).includes('Contestación de demanda');
   const esOtro=!esContestacion&&!esDenuncia;
 
   // Urgente = tiempo cumplido
@@ -2247,7 +2294,7 @@ async function trAccion(id, accionId){
         'Se espera documento del estudiante (primer aviso)':'En revision de area',
         'Se espera documento del estudiante (segundo aviso)':'En revision de area',
       };
-      if(c.solucion==='Solicitud de conciliación'&&c.subestado==='Esperando notificación por Teams') map[c.subestado]='SA: esperando prueba de envío al usuario';
+      if(tieneSol(c,'Solicitud de conciliación')&&c.subestado==='Esperando notificación por Teams') map[c.subestado]='SA: esperando prueba de envío al usuario';
       if(!map[c.subestado]){showToast('⚠️ Desde "'+c.subestado+'" registra la acción desde el caso (botón Acción)');return;}
       c.subestado=map[c.subestado];
     }
@@ -2965,8 +3012,7 @@ function openEdit(id){
   document.getElementById('edit-per').value=c.periodo||periodoActual();
   document.getElementById('edit-fecha').value=c.fecha||'';
   document.getElementById('edit-rad-input').value=c.id||'';
-  const solSel=document.getElementById('edit-sol');
-  solSel.innerHTML=SOLUCIONES.map(s=>`<option value="${s}"${s===c.solucion?' selected':''}>${s}</option>`).join('');
+  montarSols('edit-sol',c.solucion);
   // Mostrar opción de reactivar si está finalizado
   document.getElementById('edit-reactivar-box').style.display=
     c.subestado==='Finalizado'?'block':'none';
@@ -3201,8 +3247,10 @@ Información necesaria:
 • Intentos previos de solución (si los hay)`,
 };
 
-function getInstrucciones(tipo){
-  return INSTRUCCIONES[tipo]||null;
+function getInstrucciones(v){
+  const l=sols(v).filter(t=>INSTRUCCIONES[t]);
+  if(!l.length) return null;
+  return l.length===1?INSTRUCCIONES[l[0]]:l.map(t=>'▸ '+t.toUpperCase()+'\n\n'+INSTRUCCIONES[t]).join('\n\n──────────\n\n');
 }
 
 // ══════════════════════════════════════════
@@ -3551,10 +3599,10 @@ function openAcc(id){
   document.getElementById('copybtn').textContent='Copiar';
   document.getElementById('copybtn').classList.remove('done');
 
-  // Populate cambios dropdowns — ocultar para SA en Esperando notificación (el selector ya está arriba)
+  // Populate cambios dropdowns
   document.getElementById('cambios-box').style.display='block';
   const solSel=document.getElementById('m-newsol');
-  solSel.innerHTML='<option value="">— sin cambio de tipo —</option>'+SOLUCIONES.map(s=>`<option value="${s}"${s===c.solucion?' selected':''}>${s}</option>`).join('');
+  montarSols('m-newsol',c.solucion);
   solSel.onchange=()=>{if(solSel.value&&solSel.value!==c.solucion)document.getElementById('savebtn').disabled=false;};
   const lidSel=document.getElementById('m-newlid');
   lidSel.innerHTML='<option value="">— sin cambio de líder —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${esc(u.id)}"${u.id===c.lider?' selected':''}>${u.name}</option>`).join('');
@@ -3567,8 +3615,10 @@ function openAcc(id){
     alertHtml+=`<div class="rev-alert">🔍 <strong>¡Atención!</strong> Este caso lleva ${diasUA(c)} días en revisión del área. Es momento de enviar las correcciones o dar el aprobado.</div>`;
   }
   // Instrucciones automáticas para primer documento
-  const instr=getInstrucciones(c.solucion);
-  if(c.solucion==='Solicitud de conciliación'&&(c.subestado==='Esperando notificación por Teams')){
+  const saPorNotificar=tieneSol(c,'Solicitud de conciliación')&&c.subestado==='Esperando notificación por Teams'&&!!document.getElementById('notif-sa-subtipo-box');
+  let instr=getInstrucciones(saPorNotificar?sols(c.solucion).filter(s=>s!=='Solicitud de conciliación').join(SOL_SEP):c.solucion);
+  if(instr&&CATALOGO_EDITABLE) instr=catLlenar(instr,c.id,c.estudiante.split(' ').slice(0,2).join(' '),c.usuario);
+  if(tieneSol(c,'Solicitud de conciliación')&&(c.subestado==='Esperando notificación por Teams')){
     alertHtml+=`<div style="background:rgba(155,89,255,.08);border:1px solid rgba(155,89,255,.25);border-radius:8px;padding:10px 14px;margin-bottom:8px">
       <div style="font-size:11px;font-weight:700;color:var(--pur);margin-bottom:8px">📢 Solicitud de Audiencia — selecciona el tipo para generar el mensaje completo</div>
       <select class="fsel" id="sa-subtipo-modal" onchange="generarMsgSAModal()" style="margin-bottom:10px;font-size:12px">
@@ -3587,13 +3637,14 @@ function openAcc(id){
         </div>
       </div>
     </div>`;
-  } else if(instr&&(c.subestado==='A espera de respuesta de estudiante (primer aviso)'||c.subestado==='Esperando notificación por Teams')){
+  }
+  if(instr&&(c.subestado==='A espera de respuesta de estudiante (primer aviso)'||c.subestado==='Esperando notificación por Teams')){
     alertHtml+=`<div style="background:rgba(0,201,122,.08);border:1px solid rgba(0,201,122,.25);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:var(--grn);cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
       📋 <strong>Ver instrucciones para ${esc(c.solucion)}</strong> (clic para expandir)
     </div>
     <div style="display:none;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:12px;font-size:11px;white-space:pre-wrap;line-height:1.7;color:var(--txt);position:relative">
       <button class="copybtn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>showToast('✅ Copiado'))">Copiar</button>
-      <span>${instr}</span>
+      <span>${esc(instr)}</span>
     </div>`;
   }
   ra.innerHTML=alertHtml;
@@ -3686,7 +3737,7 @@ function selAccion(id){
 // ── Mensajes de notificación por tipo de solicitud (usados en el modal y en el catálogo) ──
 function notifMsgGeneral(tipo_label,r,n){return `Listo estimado(a) ${n}.
 
-Con respecto al caso identificado con el radicado ${r}, procede con la elaboración de ${tipo_label}. Tienes máximo 3 días hábiles para enviarme el documento por este medio.
+Con respecto al caso identificado con el radicado ${r}, procede con la elaboración ${('de '+tipo_label).replace(/^de el /,'del ')}. Tienes máximo 3 días hábiles para enviarme el documento por este medio.
 
 Te envío el formato del área. Recuerda que debes mandar el documento con permiso de edición. Para hacerlo en Teams:
 1. Adjunta el documento
@@ -3706,6 +3757,14 @@ const NOTIF_LABELS={
   otro:'el documento correspondiente al caso',
 };
 
+// Si el caso tiene varios tipos, el mensaje los nombra todos
+function unirY(l){return l.length<2?(l[0]||''):l.slice(0,-1).join(', ')+' y '+l[l.length-1];}
+function etiquetaNotif(tipo,c,mapa,labels){
+  const elegido=mapa[tipo],varias=sols(c.solucion);
+  if(!elegido||varias.length<2||!varias.includes(elegido)) return labels[tipo]||'el documento';
+  return unirY(varias.map(s=>{const k=Object.keys(mapa).find(x=>mapa[x]===s);return (k&&labels[k])||'el documento de '+s;}));
+}
+
 function generarMsgNotificacion(){
   const tipo=document.getElementById('notif-sol').value;
   const c=cases.find(x=>x.id===caseId);
@@ -3718,22 +3777,21 @@ function generarMsgNotificacion(){
 
   const MSG_GENERAL=(tipo_label)=>notifMsgGeneral(tipo_label,r,n);
   const LABELS=NOTIF_LABELS;
-
-  let msg=MSG_GENERAL(LABELS[tipo]||'el documento');
-  document.getElementById('protxt').textContent=msg;
-  probox.classList.add('vis');
-  lbl.style.display='block';
-
-  // Actualizar la solución del caso si se seleccionó
   const TIPO_MAP={
     dp:'Derecho de petición', concepto:'Concepto',
     denuncia:'Denuncia', peticion:'Petición de información',
     conciliacion:'Solicitud de conciliación',
   };
-  if(TIPO_MAP[tipo]&&TIPO_MAP[tipo]!==c.solucion){
-    const solSel=document.getElementById('m-newsol');
-    if(solSel) solSel.value=TIPO_MAP[tipo];
-  }
+  const cfg=tipo.startsWith('cfg:')?tipo.slice(4):null; // tipos del catálogo del equipo
+
+  let msg=cfg?catNotif(cfg,r,n,c.usuario,sols(c.solucion)):MSG_GENERAL(etiquetaNotif(tipo,c,TIPO_MAP,LABELS));
+  document.getElementById('protxt').textContent=msg;
+  probox.classList.add('vis');
+  lbl.style.display='block';
+
+  // Actualizar la solución del caso si se seleccionó (si el caso ya tiene varios tipos, se respetan)
+  const nuevo=cfg||TIPO_MAP[tipo];
+  if(nuevo&&sols(c.solucion).length<2&&!tieneSol(c,nuevo)) ponerSols('m-newsol',[nuevo]);
 }
 
 function copyPro(){
@@ -3857,7 +3915,7 @@ function openAdd(){
   const ls=document.getElementById('a-lid');
   ls.innerHTML='<option value="">— Sin asignar por ahora —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${esc(u.id)}">${u.name}</option>`).join('');
   if(cu.id!=='jose') ls.value=cu.id;
-  document.getElementById('a-sol').innerHTML=SOLUCIONES.map(s=>`<option>${s}</option>`).join('');
+  montarSols('a-sol','');
   document.getElementById('a-sub').innerHTML=SUBESTADOS.filter(s=>s!=='Finalizado').map(s=>`<option>${s}</option>`).join('');
   document.getElementById('a-fec').value=hoyISO();
   document.getElementById('a-rad').value='';document.getElementById('a-est').value='';
@@ -4066,7 +4124,7 @@ function renderAnalitica(){
 
   // Chart 1: Por tipo
   const tipoCount={};
-  allCases.forEach(c=>{const k=c.solucion||'Otro';tipoCount[k]=(tipoCount[k]||0)+1;});
+  porTipo(allCases).forEach(c=>{const k=c.solucion||'Otro';tipoCount[k]=(tipoCount[k]||0)+1;});
   const tipoSorted=Object.entries(tipoCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
   destroyChart('ch-tipo');
   charts['ch-tipo']=new Chart(document.getElementById('ch-tipo'),{
@@ -4172,7 +4230,7 @@ function renderAnalitica(){
 
   // Chart 5: Tiempo promedio por tipo
   const tipoDur={};
-  fin.filter(f=>f.fechaFin||f.fechaUltimaAccion).forEach(f=>{
+  porTipo(fin.filter(f=>f.fechaFin||f.fechaUltimaAccion)).forEach(f=>{
     const k=(f.solucion||'Otro').replace('Solicitud de conciliación','SA').replace('Demanda (restitución de inmueble arrendado)','D.Rest.').replace('Demanda (ejecutiva)','D.Ejec.').replace('Demanda (accion de proteccion al consumidor)','D.APC').replace('Contestación de demanda','Contestación').replace('Reclamación directa','Reclamación').replace('Requerimiento de restitución de inmueble','Req.Rest.').replace('Contrato de arrendamiento','Contrato');
     const d=Math.max(0,Math.floor((new Date(f.fechaFin||f.fechaUltimaAccion)-new Date(f.fecha))/86400000));
     if(!tipoDur[k])tipoDur[k]=[];tipoDur[k].push(d);
@@ -4187,14 +4245,14 @@ function renderAnalitica(){
 
   // Chart 6: Correcciones por tipo de caso
   const corrTipo={};
-  allCases.filter(c=>c.correcciones>0).forEach(c=>{
+  porTipo(allCases.filter(c=>c.correcciones>0)).forEach(c=>{
     const k=(c.solucion||'Otro').replace('Solicitud de conciliación','SA').replace('Demanda (restitución de inmueble arrendado)','D.Rest.').replace('Demanda (ejecutiva)','D.Ejec.').replace('Demanda (accion de proteccion al consumidor)','D.APC').replace('Contestación de demanda','Contestación').replace('Reclamación directa','Reclamación').replace('Requerimiento de restitución de inmueble','Req.Rest.').replace('Contrato de arrendamiento','Contrato');
     if(!corrTipo[k])corrTipo[k]={total:0,casos:0};
     corrTipo[k].total+=c.correcciones;
     corrTipo[k].casos++;
   });
   // También contar casos sin correcciones para calcular tasa real
-  allCases.forEach(c=>{
+  porTipo(allCases).forEach(c=>{
     const k=(c.solucion||'Otro').replace('Solicitud de conciliación','SA').replace('Demanda (restitución de inmueble arrendado)','D.Rest.').replace('Demanda (ejecutiva)','D.Ejec.').replace('Demanda (accion de proteccion al consumidor)','D.APC').replace('Contestación de demanda','Contestación').replace('Reclamación directa','Reclamación').replace('Requerimiento de restitución de inmueble','Req.Rest.').replace('Contrato de arrendamiento','Contrato');
     if(!corrTipo[k]) corrTipo[k]={total:0,casos:0};
   });
@@ -4343,7 +4401,7 @@ function exportPDF(){
   const avgDur=durs.length?Math.round(durs.reduce((a,b)=>a+b,0)/durs.length):0;
 
   const tipoCount={};
-  [...fin,...act].forEach(c=>{const k=c.solucion||'Otro';tipoCount[k]=(tipoCount[k]||0)+1;});
+  porTipo([...fin,...act]).forEach(c=>{const k=c.solucion||'Otro';tipoCount[k]=(tipoCount[k]||0)+1;});
   const tipoRows=Object.entries(tipoCount).sort((a,b)=>b[1]-a[1])
     .map(([k,v])=>`<tr><td>${k}</td><td>${v}</td><td>${Math.round(v/total*100)}%</td></tr>`).join('');
 
