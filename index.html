@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Claudia Penal</title>
 
@@ -236,6 +237,94 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 .an-row2{display:flex;gap:14px}
 .an-card{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:18px 20px;min-width:0}
 .an-ctitle{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:14px;color:var(--txt)}
+
+/* ══ UX Claudias: contraste, foco, alertas, táctil, responsive, impresión ══ */
+:root{--mut:#8a8aa6}
+body.light{--mut:#5c5c74}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px;border-radius:6px}
+.srch:focus-visible,.fi:focus-visible,.fsel:focus-visible{outline:2px solid var(--blu);outline-offset:1px}
+.alertbar{flex-wrap:wrap;row-gap:4px;line-height:1.45}
+@media (pointer:coarse){
+  .tab,.chip,.actbtn,.btnout,.btnadd,.btnsec,.btnsave,.copybtn,.bj-btn,.tr-btn,.emma-alert-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .actbtn{min-width:40px}.mclose{width:40px;height:40px}
+  .fsel,.srch,.fi{min-height:40px;font-size:16px}
+}
+@media (max-width:1180px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tl{min-width:0;flex:1}
+  .stats,.an-kpis{grid-template-columns:repeat(3,1fr)}
+  .lgrid{grid-template-columns:repeat(2,1fr)}
+  /* tabla de casos compacta (iPad): sin Ingreso ni Tipo, acciones siempre visibles */
+  #vc-casos .tbl-wrap .tbl,#vc-dashboard .tbl-wrap .tbl{min-width:0!important}
+  #vc-casos .th,#vc-casos .tr2,#vc-dashboard .th,#vc-dashboard .tr2{grid-template-columns:100px minmax(150px,1fr) 90px minmax(160px,1.2fr) 48px 52px 36px 84px 136px}
+  #vc-casos .th>span:nth-child(1),#vc-casos .tr2>span:nth-child(1),#vc-casos .th>span:nth-child(6),#vc-casos .tr2>span:nth-child(6),
+  #vc-dashboard .th>span:nth-child(1),#vc-dashboard .tr2>span:nth-child(1),#vc-dashboard .th>span:nth-child(6),#vc-dashboard .tr2>span:nth-child(6){display:none}
+  #vc-casos .tr2>span:nth-child(11),#vc-dashboard .tr2>span:nth-child(11){flex-wrap:wrap}
+  #vc-casos .tr2>span:nth-child(11) .actbtn:first-child,#vc-dashboard .tr2>span:nth-child(11) .actbtn:first-child{flex-basis:100%}
+}
+@media (max-width:760px){
+  .topbar{position:static;padding-top:max(8px,env(safe-area-inset-top));gap:8px}
+  .tl{flex-direction:column;align-items:stretch;gap:8px;width:100%;min-width:0}
+  .tabs{max-width:100%}
+  .tr{width:100%;justify-content:space-between;padding-bottom:8px}
+  .alertbar{padding:8px 14px;font-size:11px;max-height:30vh;overflow-y:auto}
+  .main{padding:14px 12px}
+  .stats,.an-kpis,.lgrid,#bandeja-stats,#todos-stats,#comp-stats,#ck-stats{grid-template-columns:repeat(2,1fr)!important}
+  .shdr{flex-wrap:wrap;gap:8px}
+  .shdr>div{flex-wrap:wrap}
+  .srch{width:100%!important}
+  .btnadd{margin-left:0}
+  #eisen-grid{grid-template-columns:1fr!important}
+  .an-row2{flex-direction:column}
+  .opts{grid-template-columns:1fr}
+  .overlay{padding:0;align-items:flex-end}
+  .modal{max-height:94svh;border-radius:16px 16px 0 0}
+  .mhdr,.mbody,.mftr{padding-left:16px;padding-right:16px}
+  .mftr{flex-wrap:wrap}
+  .bj-card,.tr-card{grid-template-columns:1fr}
+  /* tabla principal de casos y del dashboard → tarjetas */
+  #vc-casos .tbl-wrap .tbl,#vc-dashboard .tbl-wrap .tbl{min-width:0!important}
+  #vc-casos .th,#vc-dashboard .th{display:none}
+  #vc-casos .th,#vc-casos .tr2,#vc-dashboard .th,#vc-dashboard .tr2{grid-template-columns:1fr auto}
+  #vc-casos .tr2,#vc-dashboard .tr2{grid-template-areas:"rad urg" "usu usu" "sub sub" "lid dact" "acc acc";gap:6px 10px;padding:12px 14px}
+  #vc-casos .tr2>span:nth-child(1),#vc-dashboard .tr2>span:nth-child(1),
+  #vc-casos .tr2>span:nth-child(6),#vc-dashboard .tr2>span:nth-child(6),
+  #vc-casos .tr2>span:nth-child(7),#vc-dashboard .tr2>span:nth-child(7),
+  #vc-casos .tr2>span:nth-child(9),#vc-dashboard .tr2>span:nth-child(9){display:none}
+  #vc-casos .tr2>span:nth-child(2),#vc-dashboard .tr2>span:nth-child(2){grid-area:rad;font-size:13px}
+  #vc-casos .tr2>span:nth-child(3),#vc-dashboard .tr2>span:nth-child(3){grid-area:usu}
+  #vc-casos .tr2>span:nth-child(4),#vc-dashboard .tr2>span:nth-child(4){grid-area:lid}
+  #vc-casos .tr2>span:nth-child(5),#vc-dashboard .tr2>span:nth-child(5){grid-area:sub}
+  #vc-casos .tr2>span:nth-child(8),#vc-dashboard .tr2>span:nth-child(8){grid-area:dact;text-align:right}
+  #vc-casos .tr2>span:nth-child(8)::after,#vc-dashboard .tr2>span:nth-child(8)::after{content:" sin acción";font-size:10px;font-weight:400;color:var(--mut)}
+  #vc-casos .tr2>span:nth-child(10),#vc-dashboard .tr2>span:nth-child(10){grid-area:urg;text-align:right}
+  #vc-casos .tr2>span:nth-child(11),#vc-dashboard .tr2>span:nth-child(11){grid-area:acc;position:static;box-shadow:none;background:none;padding-left:0}
+  #vc-casos .tr2>span:nth-child(11) .actbtn:first-child,#vc-dashboard .tr2>span:nth-child(11) .actbtn:first-child{flex:1;flex-basis:auto}
+  #vc-casos .tr2>span:nth-child(11),#vc-dashboard .tr2>span:nth-child(11){flex-wrap:nowrap}
+}
+/* Ronda 2 — iPad vertical: la tabla se desplaza y la columna de acción queda fija a la derecha */
+@media (min-width:761px) and (max-width:1000px){
+  #vc-casos .tbl-wrap,#vc-dashboard .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #vc-casos .tbl-wrap .tbl,#vc-dashboard .tbl-wrap .tbl{min-width:900px!important;overflow:visible!important}
+  #vc-casos .th>span:last-child,#vc-casos .tr2>span:last-child,#vc-dashboard .th>span:last-child,#vc-dashboard .tr2>span:last-child{position:sticky;right:0;background:var(--s1);z-index:2;box-shadow:-6px 0 8px -6px rgba(0,0,0,.6)}
+}
+/* Ronda 2 — Teams en celular: sin cabecera de tabla ni desborde */
+@media (max-width:760px){
+  #vc-teams .th,#vc-teams .tr-head{display:none!important}
+  #vc-teams .shdr{flex-wrap:wrap;gap:8px}
+  #vc-teams{overflow-x:hidden}
+  #vc-teams .tbl,#vc-teams .tbl-wrap{min-width:0!important;max-width:100%}
+}
+@media print{
+  :root,body{--bg:#fff;--s1:#fff;--s2:#f3f3f7;--s3:#eee;--bd:#ccc;--txt:#111;--mut:#555;background:#fff!important;color:#111}
+  .topbar,.alertbar,.frow,.btnadd,.actbtn,.overlay,.toast,#theme-toggle{display:none!important}
+  .main{padding:0}
+  .tbl-wrap{overflow:visible}.tbl-wrap .tbl{min-width:0!important}
+  .tbl-wrap .tr2>span:last-child,.tbl-wrap .th>span:last-child{display:none}
+  .tr2,.lcard,.sc,.kb-card,.eis-card{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -271,6 +360,8 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
       <div class="tlogo"><div class="badge">CP</div><div class="ttitle">Claudia Penal</div></div>
       <div class="tabs">
         <button class="tab" onclick="sw('casos')">📋 Casos</button>
+        <button class="tab" onclick="sw('bandeja')">📬 Hoy</button>
+        <button class="tab" onclick="sw('teams')">💬 Teams</button>
         <button class="tab" onclick="sw('todos')">🗂 Todos</button>
         <button class="tab" onclick="sw('kanban')">📌 Kanban</button>
         <button class="tab" onclick="sw('eisenhower')">⚡ Prioridades</button>
@@ -342,7 +433,7 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
     <div class="vc" id="vc-casos">
       <div class="stats" id="stats"></div>
       <div class="frow">
-        <input class="srch" id="srch" placeholder="Buscar radicado, usuario o estudiante…" oninput="studentFilter='';render()">
+        <input class="srch" id="srch" aria-label="Buscar casos" type="search" placeholder="Buscar radicado, usuario…" title="Busca por radicado, usuario o estudiante (sin importar tildes)" oninput="studentFilter='';render()">
         <div class="chip on" onclick="sf('todos')" id="ch-todos">Todos</div>
         <div class="chip today-chip" onclick="sf('hoy')" id="ch-hoy">🔔 Respuesta hoy</div>
         <div class="chip" onclick="sf('criticos')" id="ch-criticos">🔴 Críticos</div>
@@ -350,6 +441,7 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
         <div class="chip rev-chip" onclick="sf('revision')" id="ch-revision">🔍 En revisión</div>
         <div class="chip" onclick="sf('ok')" id="ch-ok">🟢 Al día</div>
         <div class="chip" onclick="sf('sinlider')" id="ch-sinlider" style="border-color:rgba(255,51,85,.3);color:var(--red)">👤 Sin líder</div>
+        <select class="fsel" id="f-lider" onchange="render()" aria-label="Filtrar por líder" style="width:170px;padding:6px 10px;font-size:12px"><option value="">Todos los líderes</option><option value="__none">⚠ Sin líder</option></select>
         <button class="btnadd" onclick="openAdd()">+ Nuevo caso</button>
       </div>
       <div class="tbl-wrap" style="border:1px solid var(--bd);border-radius:13px">
@@ -680,7 +772,7 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
         <div class="mrad" id="m-rad"></div>
         <div class="minfo" id="m-info"></div>
       </div>
-      <button class="mclose" onclick="cm('mod-accion')">✕</button>
+      <button class="mclose" onclick="cm('mod-accion')" aria-label="Cerrar">✕</button>
     </div>
     <div class="mbody">
       <div id="rev-alert-box"></div>
@@ -1033,8 +1125,8 @@ body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;min-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 // ══════════════════════════════════════════
 const USERS=[
@@ -1169,6 +1261,7 @@ async function loadDirectorio(){
   try{
     const{data}=await sb.from('directorio').select('*').order('nombre',{ascending:true});
     if(data&&data.length>0){
+      getCorreoEstudiante._c=null;
       DIRECTORIO=data.map(d=>({
         id:d.id,
         nombre:d.nombre||'',
@@ -1185,19 +1278,29 @@ async function loadDirectorio(){
     console.warn('Error cargando directorio desde Supabase:',e);
     // Fallback: intentar localStorage
     try{
-      const saved=localStorage.getItem('ac_directorio_v1');
-      if(saved) DIRECTORIO=JSON.parse(saved);
+      localStorage.removeItem('ac_directorio_v1');
     }catch(e2){}
   }
 }
 
 function getCorreoEstudiante(nombre){
   if(!nombre) return null;
-  const n=nombre.toUpperCase().trim();
-  const match=DIRECTORIO.find(d=>d.nombre===n||n.includes(d.nombre.split(' ')[0]+'  '+d.nombre.split(' ')[1]));
-  if(match) return match.correo;
-  const palabras=n.split(' ');
-  return DIRECTORIO.find(d=>palabras.some(p=>p.length>3&&d.nombre.includes(p)))?.correo||null;
+  const nz=t=>String(t||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
+  const C=getCorreoEstudiante._c;
+  if(!C||C.ref!==DIRECTORIO||C.len!==DIRECTORIO.length){
+    const idx=DIRECTORIO.map(d=>{const k=nz(d.nombre);return {d,k,p:k.split(' ')};});
+    getCorreoEstudiante._c={ref:DIRECTORIO,len:DIRECTORIO.length,idx,porNombre:new Map(idx.map(x=>[x.k,x.d])),memo:new Map()};
+  }
+  const cache=getCorreoEstudiante._c;
+  const n=nz(nombre);
+  if(cache.memo.has(n)) return cache.memo.get(n);
+  const match=cache.porNombre.get(n);
+  if(match){cache.memo.set(n,match.correo);return match.correo;}
+  const palabras=n.split(' ').filter(p=>p.length>2);
+  if(palabras.length<2){cache.memo.set(n,null);return null;}
+  const cands=cache.idx.filter(x=>palabras.every(p=>x.p.includes(p))).map(x=>x.d);
+  cache.memo.set(n,cands.length===1?cands[0].correo:null);
+  return cands.length===1?cands[0].correo:null; // ambiguo o sin match → sin botón de Teams
 }
 
 // Busca estudiante por nombre de usuario (ej: ypena13 → YERLIN PEÑA)
@@ -1211,16 +1314,8 @@ function getEstudianteByUsuario(usuario){
 }
 
 // Obtiene el usuario de un estudiante del directorio
-function getUsuarioEstudiante(nombre){
-  if(!nombre) return null;
-  const n=nombre.toUpperCase().trim();
-  const d=DIRECTORIO.find(e=>e.nombre===n)||DIRECTORIO.find(e=>e.nombre.includes(n.split(' ')[0])&&e.nombre.includes(n.split(' ')[1]||''));
-  if(!d) return null;
-  return d.usuario||_u(d.correo);
-}
-
 function teamsLink(correo){
-  return `https://teams.microsoft.com/l/chat/0/0?users=${correo}`;
+  return `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(correo||'')}`;
 }
 
 const SUBESTADOS=[
@@ -1273,9 +1368,13 @@ const ACCIONES=[
 // ══════════════════════════════════════════
 //  PROFORMAS
 // ══════════════════════════════════════════
-function getNextFechaTxt(){
-  const d=new Date();d.setDate(d.getDate()+2);
-  return d.toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
+function getNextFechaTxt(n=3){
+  const d=new Date();d.setHours(12,0,0,0);
+  if(!USAR_DIAS_HABILES) d.setDate(d.getDate()+2);
+  else{let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(w!==0&&w!==6&&!festivosCO(d.getFullYear()).has(key)) k++;}}
+  return d.toLocaleDateString('es-CO',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
 }
 
 const PROFORMAS={
@@ -1443,58 +1542,6 @@ JUAN MANUEL SANDOVAL · Área Penal`,
 // ══════════════════════════════════════════
 //  DATOS INICIALES
 // ══════════════════════════════════════════
-function initCases(){
-  return [
-  {id:'SC-13157',usuario:'ARISTIDES ARAGON GARCIA',subestado:'En revision de area',fecha:'2026-02-12',solucion:'Solicitud de conciliación',estudiante:'NEIL DIAZ EPIAYU',periodo:'2026-2',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-02-12',estado:'ASIGNADA'},
-  {id:'SC-13300',usuario:'MAURICIO SALCEDO MEJIA',subestado:'En revision de area',fecha:'2026-02-27',solucion:'Solicitud de conciliación',estudiante:'NEIL DIAZ EPIAYU',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-02-27',estado:'ASIGNADA'},
-  {id:'SC-13411',usuario:'CARLOS RUIZ LAMBRANO',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-03-09',solucion:'Demanda (accion de proteccion al consumidor)',estudiante:'MARIA RINCON JARAMILLO',periodo:'',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-03-09',estado:'ASIGNADA'},
-  {id:'SC-13446',usuario:'EDWIN CARRILLO NAVARRO',subestado:'En revision de area',fecha:'2026-03-11',solucion:'Solicitud de conciliación',estudiante:'JEIMY BUITRAGO MALAGON',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-03-11',estado:'ASIGNADA'},
-  {id:'SC-13496',usuario:'RICHARD LOBO GARCIA',subestado:'A espera de respuesta de estudiante (primer aviso)',fecha:'2026-03-16',solucion:'Solicitud de conciliación',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-03-16',estado:'ASIGNADA'},
-  {id:'SC-13492',usuario:'JULIO CABALLERO ZAPATA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-16',solucion:'Derecho de petición',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-16',estado:'ASIGNADA'},
-  {id:'SC-13499',usuario:'PEDRO MEJIA ANGARITA',subestado:'Carpeta creada donde Cris',fecha:'2026-03-16',solucion:'Solicitud de conciliación',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-03-16',estado:'ASIGNADA'},
-  {id:'SC-13607',usuario:'ESTELA HERRERA RODRIGUES',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-03-24',solucion:'Demanda (restitución de inmueble arrendado)',estudiante:'RUBEN CANAS PENA',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-03-24',estado:'ASIGNADA'},
-  {id:'SC-13696',usuario:'JHON POLO GARCIA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-06',solucion:'Reclamación directa',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-06',estado:'ASIGNADA'},
-  {id:'SC-13704',usuario:'SEMY GUZMAN GONZALES',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-06',solucion:'Derecho de petición',estudiante:'ALI PARRA CASTAÑEDA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-06',estado:'ASIGNADA'},
-  {id:'SC-13709',usuario:'ANIBAL ZARATE MARQUEZ',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-07',solucion:'Derecho de petición',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-07',estado:'ASIGNADA'},
-  {id:'SC-13710',usuario:'LINA MARIN CANO',subestado:'En revision de area',fecha:'2026-04-07',solucion:'Solicitud de conciliación',estudiante:'YARLIS CABARCAS CALLEJA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-07',estado:'ASIGNADA'},
-  {id:'SC-13738',usuario:'LEONARDO PIRELA PAREJO',subestado:'En revision de area',fecha:'2026-04-08',solucion:'Demanda (ejecutiva)',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-08',estado:'ASIGNADA'},
-  {id:'SC-13773',usuario:'ALEX ORTEGA OSORIO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-10',solucion:'Demanda (restitución de inmueble arrendado)',estudiante:'MARIA LLINAS RUIZ',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-10',estado:'ASIGNADA'},
-  {id:'SC-13781',usuario:'DIDIER PAVAJEAU CONTRERAS',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-10',solucion:'Concepto',estudiante:'JEIMY BUITRAGO MALAGON',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-10',estado:'ASIGNADA'},
-  {id:'SC-13803',usuario:'DAVID RUA SANDOVAL',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-13',solucion:'Derecho de petición',estudiante:'RUBEN CANAS',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-13',estado:'ASIGNADA'},
-  {id:'SC-13810',usuario:'ISABEL PEREZ ROMERO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-13',solucion:'Reclamación directa',estudiante:'DANNA MATTA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-13',estado:'ASIGNADA'},
-  {id:'SC-13818',usuario:'GUSTAVO COLINA CUENTAS',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-14',solucion:'Derecho de petición',estudiante:'JORGE MEDERO COTES',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-14',estado:'ASIGNADA'},
-  {id:'SC-13819',usuario:'YAMILES TORRES ROJANO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-14',solucion:'Derecho de petición',estudiante:'TEYJANA MAESTRE LOPEZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-14',estado:'ASIGNADA'},
-  {id:'SC-13839',usuario:'CAMILO ESTUPIÑAN BOHORQUEZ',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-15',solucion:'Carta de desalojo',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-15',estado:'ASIGNADA'},
-  {id:'SC-13879',usuario:'ROCIO MERLANO LAPEIRA',subestado:'En revision de area',fecha:'2026-04-17',solucion:'Demanda (ejecutiva)',estudiante:'JEIMY BUITRAGO MALAGON',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-17',estado:'ASIGNADA'},
-  {id:'SC-13887',usuario:'MILTON FONTALVO MADRID',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-04-17',solucion:'Concepto',estudiante:'DAVID AGUIRRE PEREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-17',estado:'ASIGNADA'},
-  {id:'SC-13911',usuario:'ANA NÚÑEZ BRITO',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-04-21',solucion:'Concepto',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-21',estado:'ASIGNADA'},
-  {id:'SC-13913',usuario:'JOSE LASTRA AGUERO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-21',solucion:'Carta de desalojo',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-21',estado:'ASIGNADA'},
-  {id:'SC-13914',usuario:'JOSE LASTRA AGUERO',subestado:'En revision de area',fecha:'2026-04-21',solucion:'Concepto',estudiante:'YERLIN PEÑA DE LA HOZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-21',estado:'ASIGNADA'},
-  {id:'SC-13917',usuario:'SANDRA CELIN ARAUJO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-21',solucion:'Concepto',estudiante:'LUIS DE LA OSSA RADA',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-21',estado:'ASIGNADA'},
-  {id:'SC-13921',usuario:'DAVID SOLANO NAIZZIR',subestado:'En revision de area',fecha:'2026-04-21',solucion:'Reclamación directa',estudiante:'MARIA DIAZ PADILLA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-21',estado:'ASIGNADA'},
-  {id:'SC-13941',usuario:'LORAINE RESTREPO RESTREPO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-22',solucion:'Derecho de petición',estudiante:'MARIA LLINAS',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-22',estado:'ASIGNADA'},
-  {id:'SC-13959',usuario:'MARCELIS GALINDO MENDOZA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-23',solucion:'Concepto',estudiante:'LUISA PEÑA MARTINEZ',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-23',estado:'ASIGNADA'},
-  {id:'SC-13962',usuario:'DEINER MIRANDA ROJANO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-24',solucion:'Derecho de petición',estudiante:'OSCAR ROSALES LOPEZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-24',estado:'ASIGNADA'},
-  {id:'SC-13963',usuario:'MARINO MURIEL OSORIO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-24',solucion:'Derecho de petición',estudiante:'MARIA LLINAS',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-24',estado:'ASIGNADA'},
-  {id:'SC-13964',usuario:'DOLLY SANCHEZ',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-24',solucion:'Derecho de petición',estudiante:'OSCAR ROSALES LOPEZ',periodo:'',lider:'angie',correcciones:0,fechaUltimaAccion:'2026-04-24',estado:'ASIGNADA'},
-  {id:'SC-13969',usuario:'ADRIANA RIOS GARCIA',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-04-24',solucion:'Concepto',estudiante:'ANDREA LASTRA DOMINGUEZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-24',estado:'ASIGNADA'},
-  {id:'SC-13982',usuario:'LOURDES PLATA DE ALBA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-27',solucion:'Derecho de petición',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-27',estado:'ASIGNADA'},
-  {id:'SC-13991',usuario:'MILENA MARTINEZ LEAL',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-27',solucion:'Concepto',estudiante:'MATEUS OSORIO GUTIERREZ',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-27',estado:'ASIGNADA'},
-  {id:'SC-13993',usuario:'CRISTIAN PEREZ SAN JUAN',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-27',solucion:'Concepto',estudiante:'ELIAS PAEZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-27',estado:'ASIGNADA'},
-  {id:'SC-14001',usuario:'VICTOR BABILONIA JIMENEZ',subestado:'En revision de area',fecha:'2026-04-28',solucion:'Concepto',estudiante:'ROSIMAR BARRIOS PEREZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-28',estado:'ASIGNADA'},
-  {id:'SC-14002',usuario:'JOSE ORTIZ SANCHEZ',subestado:'Aprobado por el area (a espera de carga de documentos en Emma)',fecha:'2026-04-28',solucion:'Concepto',estudiante:'SAMUEL PEÑA OJEDA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-04-28',estado:'ASIGNADA'},
-  {id:'SC-14017',usuario:'JOSE CORONADO BALVIN',subestado:'En revision de area',fecha:'2026-04-29',solucion:'Concepto',estudiante:'CARLOS REYES ARAUJO',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-04-29',estado:'ASIGNADA'},
-  {id:'SC-14028',usuario:'EDALINDA CALVO PACHECO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-29',solucion:'Derecho de petición',estudiante:'HUMBERTO PAEZ FERNANDEZ DE CASTRO',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-29',estado:'ASIGNADA'},
-  {id:'SC-14033',usuario:'TERESA CRUZ SILVA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-04-30',solucion:'Concepto',estudiante:'HUMBERTO PAEZ FERNANDEZ DE CASTRO',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-04-30',estado:'ASIGNADA'},
-  {id:'SC-14049',usuario:'DOMINGO CUELLO ACOSTA',subestado:'A espera de respuesta de estudiante (primer aviso)',fecha:'2026-05-04',solucion:'Por definir',estudiante:'DANNA MATTA SUAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-05-04',estado:'ASIGNADA'},
-  {id:'SC-14068',usuario:'KAREN LARA CANTILLO',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-05-05',solucion:'Reclamación directa',estudiante:'ROSIMAR BARRIOS PEREZ',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-05-05',estado:'ASIGNADA'},
-  {id:'SC-14070',usuario:'ZEUS ROCHA CABRERA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-05-05',solucion:'Derecho de petición',estudiante:'MATEUS OSORIO GUTIERREZ',periodo:'2026-1',lider:'azhly',correcciones:0,fechaUltimaAccion:'2026-05-05',estado:'ASIGNADA'},
-  {id:'SC-14077',usuario:'JOSE ORTIZ SANCHEZ',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-05-06',solucion:'Reclamación directa',estudiante:'SAMUEL PEÑA OJEDA',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-05-06',estado:'ASIGNADA'},
-  {id:'SC-14080',usuario:'MARIA SARMIENTO GARRIDO',subestado:'Esperando notificación por Teams',fecha:'2026-05-06',solucion:'Reclamación directa',estudiante:'LEANDRA MARTINEZ ALVAREZ',periodo:'2026-1',lider:'gabriela',correcciones:0,fechaUltimaAccion:'2026-05-06',estado:'ASIGNADA'},
-  {id:'SC-14082',usuario:'MARIETH ROJAS HERRERA',subestado:'Se espera documento del estudiante (primer aviso)',fecha:'2026-05-06',solucion:'Reclamación directa',estudiante:'HUMBERTO PAEZ FERNANDEZ DE CASTRO',periodo:'2026-1',lider:'victor',correcciones:0,fechaUltimaAccion:'2026-05-06',estado:'ASIGNADA'},
-  ];
-}
-
 // ══════════════════════════════════════════
 //  STATE
 // ══════════════════════════════════════════
@@ -1507,14 +1554,33 @@ const localSaved=new Map(); // caseId → timestamp de última escritura local
 const SUPA_URL='https://kyoojrfdewgoprylazah.supabase.co';
 const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt5b29qcmZkZXdnb3ByeWxhemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1MjcyNjYsImV4cCI6MjA5NDEwMzI2Nn0.H6Xdff_x-zywytbmepSTnD87gVJfQrWUUUSUGPGr6tI';
 const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+// ── Escape de datos externos (Supabase / Excel Emma). esc(): texto y atributos HTML.
+// jsa(): valor dentro de '...' en un atributo on*="" (escapa JS y luego HTML). No anidar.
+function esc(v){return String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function jsa(v){return esc(String(v??'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\r?\n/g,'\\n'));}
 // ── Área de esta Claudia ──
 const AREA_DEFAULT='PENAL';
 const AREAS_APP=['PENAL'];
+async function selectAll(build){let all=[];for(let from=0;;from+=1000){const{data,error}=await build().range(from,from+999);if(error)return{data:null,error};all=all.concat(data||[]);if(!data||data.length<1000)return{data:all,error:null};}}
 function areaFilter(q){return AREAS_APP.length===1?q.eq('area',AREAS_APP[0]):q.in('area',AREAS_APP);}
 function areaDeCaso(id){const c=(typeof cases!=='undefined')?cases.find(x=>x.id===id):null;return (c&&c.area)||AREA_DEFAULT;}
+function hoyISO(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function periodoDe(f){const m=String(f||'').match(/^(\d{4})-(\d{2})/);return m?m[1]+'-'+(+m[2]<=6?1:2):periodoActual();}
+function normFechaEmma(v){
+  if(v instanceof Date&&!isNaN(v)) return hoyISO(v);
+  const s=String(v||'').trim(); let m;
+  if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');
+  if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  if(/^\d{5}(\.\d+)?$/.test(s)) return new Date((Math.floor(+s+0.0007)-25569)*86400000).toISOString().slice(0,10); // serial de Excel
+  return '';
+}
 function periodoActual(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()<6?1:2);}
 function asegurarPeriodos(){['a-per','edit-per','nest-periodo'].forEach(id=>{const s=document.getElementById(id);const p=periodoActual();if(s&&![...s.options].some(o=>o.value===p))s.insertBefore(new Option(p,p),s.firstChild);});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',asegurarPeriodos);else asegurarPeriodos();
+function areaNoticia(a){a=String(a||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(a.includes('PENAL'))return 'PENAL'; if(a.includes('SEGURIDAD'))return 'SEGURIDAD SOCIAL'; if(a.includes('LABORAL'))return 'LABORAL';
+  if(a.includes('COMERCIAL'))return 'COMERCIAL'; if(a.includes('FAMILIA'))return 'FAMILIA'; if(a.includes('CIVIL'))return 'CIVIL';
+  if(a.includes('PUBLICO'))return 'DERECHO PUBLICO'; return null;}
 
 
 // ── Casos ──
@@ -1522,9 +1588,9 @@ async function loadC(){
   try{
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),10000);
-    const{data,error}=await sb.from('casos').select('*').eq('area','PENAL').neq('estado','NOTIFICADA').order('fecha',{ascending:true});
+    const{data,error}=await selectAll(()=>areaFilter(sb.from('casos').select('*')).neq('estado','NOTIFICADA').order('fecha',{ascending:true}).order('id').abortSignal(controller.signal));
     clearTimeout(timeout);
-    if(error){console.error('loadC error:',error);return[];}
+    if(error){console.error('loadC error:',error);showToast('⚠️ No se pudieron cargar los casos ('+(error.message||'sin conexión')+'). Se reintentará en la sincronización.',7000);return[];}
     if(!data||data.length===0) return[];
     const toUpdate = []; // casos cuyo nombre hay que corregir en Supabase
     const mapped = data.map(r=>{
@@ -1570,23 +1636,16 @@ async function saveC(caseIdToSave){
     correcciones:c.correcciones||0, fecha_ultima_accion:c.fechaUltimaAccion,
     estado:c.estado||'ASIGNADA', usuario:c.usuario||''
   },{onConflict:'id'});
-  if(error) console.error('saveC error:',error);
+  if(error){
+    console.error('saveC error:',error);
+    localSaved.delete(caseIdToSave); // que el sondeo muestre el estado real
+    alert('⚠️ El caso '+caseIdToSave+' NO se guardó en la nube: '+error.message+'\nRevisa la conexión y repite la acción.');
+    return false;
+  }
+  return true;
 }
 
 // Guardar todos los casos (solo para sembrado inicial)
-async function saveCAll(list){
-  const rows=(list||cases).map(c=>({
-    id:c.id, area:c.area||AREA_DEFAULT, estudiante:c.estudiante, lider:c.lider||null, solucion:c.solucion,
-    subestado:c.subestado, fecha:c.fecha, periodo:c.periodo||periodoActual(),
-    correcciones:c.correcciones||0, fecha_ultima_accion:c.fechaUltimaAccion||c.fecha,
-    estado:c.estado||'ASIGNADA', usuario:c.usuario||''
-  }));
-  // Insertar en lotes de 50
-  for(let i=0;i<rows.length;i+=50){
-    await sb.from('casos').upsert(rows.slice(i,i+50),{onConflict:'id'});
-  }
-}
-
 // ── Historial ──
 async function loadH(){
   const{data}=await areaFilter(sb.from('historial').select('*')).order('ts',{ascending:false}).limit(200);
@@ -1595,12 +1654,15 @@ async function loadH(){
 }
 
 async function saveH(){
-  if(!hist.length) return;
-  const last=hist[0];
-  await sb.from('historial').insert({
-    area:areaDeCaso(last.caseId), usuario:last.user, case_id:last.caseId, estudiante:last.estudiante,
-    accion:last.accion, subestado:last.subestado
-  });
+  const pend=hist.filter(h=>!h.id&&!h._saved);
+  if(!pend.length) return true;
+  pend.forEach(h=>h._saved=true);
+  const{error}=await sb.from('historial').insert(pend.slice().reverse().map(h=>({
+    area:areaDeCaso(h.caseId), ts:h.ts, usuario:h.user, case_id:h.caseId, estudiante:h.estudiante,
+    accion:h.accion, subestado:h.subestado
+  })));
+  if(error){pend.forEach(h=>h._saved=false);console.error('saveH error:',error);alert('⚠️ El historial no se guardó en la nube ('+error.message+'). Se reintentará en la próxima acción.');return false;}
+  return true;
 }
 
 // ── Compromisos ──
@@ -1611,7 +1673,9 @@ async function loadCompromisosDB(){
 }
 
 async function updateCompRespDB(id,val){
-  await sb.from('compromisos').update({resp:val}).eq('id',id);
+  const{error}=await sb.from('compromisos').update({resp:val}).eq('id',id);
+  if(error){alert('⚠️ No se guardó el estado de la carta: '+error.message);return false;}
+  return true;
 }
 
 let cases=[];
@@ -1620,8 +1684,49 @@ let casesLoaded=false;
 // ══════════════════════════════════════════
 //  UTILS
 // ══════════════════════════════════════════
-function dias(fecha){return Math.floor((new Date()-new Date(fecha))/86400000);}
-function diasUA(c){return Math.floor((new Date()-new Date(c.fechaUltimaAccion||c.fecha))/86400000);}
+function dias(fecha){if(!fecha)return 0;const i=_fechaLocal(fecha);i.setHours(0,0,0,0);const h=new Date();h.setHours(0,0,0,0);return isNaN(i)?0:Math.max(0,Math.round((h-i)/86400000));}
+// ── Días hábiles (Colombia) ── poner en false para volver a contar días calendario
+const USAR_DIAS_HABILES=true;
+const _festCache={};
+function festivosCO(y){
+  if(_festCache[y]) return _festCache[y];
+  const f=new Set();
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const lunes=(m,d)=>{const x=new Date(y,m,d);const w=x.getDay();if(w!==1)x.setDate(x.getDate()+((8-w)%7));return x;};
+  [[0,1],[4,1],[6,20],[7,7],[11,8],[11,25]].forEach(([m,d])=>f.add(key(new Date(y,m,d))));
+  [[0,6],[2,19],[5,29],[7,15],[9,12],[10,1],[10,11]].forEach(([m,d])=>f.add(key(lunes(m,d))));
+  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,ff=Math.floor((b+8)/25),g=Math.floor((b-ff+1)/3),
+        h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),
+        mes=Math.floor((h+l-7*m+114)/31),dia=((h+l-7*m+114)%31)+1;
+  const pascua=new Date(y,mes-1,dia);
+  [-3,-2,43,64,71].forEach(n=>{const x=new Date(pascua);x.setDate(x.getDate()+n);f.add(key(x));});
+  return _festCache[y]=f;
+}
+function _fechaLocal(v){const s=String(v||'');const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):new Date(s);}
+const _diasCache=new Map();
+function diasUA(c){
+  const v=c.fechaUltimaAccion||c.fecha;
+  if(!v) return 0;
+  const hoy=new Date();hoy.setHours(0,0,0,0);
+  const ck=v+'|'+hoy.getTime();
+  if(_diasCache.has(ck)) return _diasCache.get(ck);
+  const ini=_fechaLocal(v);ini.setHours(0,0,0,0);
+  let n=0;
+  if(!isNaN(ini)){
+    if(!USAR_DIAS_HABILES) n=Math.max(0,Math.round((hoy-ini)/86400000));
+    else{
+      const d=new Date(ini);
+      while(d<hoy&&n<1000){
+        d.setDate(d.getDate()+1);
+        const w=d.getDay();
+        const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+        if(w!==0&&w!==6&&!festivosCO(d.getFullYear()).has(k)) n++;
+      }
+    }
+  }
+  _diasCache.set(ck,n);
+  return n;
+}
 
 // Un caso "necesita respuesta hoy" si:
 // - el estudiante tiene plazo de 3 días a partir de la última acción Y ya pasaron ≥3 días
@@ -1664,13 +1769,14 @@ function getSubColor(s){
 function urgLabel(c){
   const d=diasUA(c);const n=needsRespHoy(c);
   if(c.subestado==='Finalizado') return {lbl:'',col:'transparent',txt:'transparent'};
-  if(n) return {lbl:'HOY',col:'rgba(240,165,0,.15)',txt:'#f0a500'};
+  if(n) return d>=10?{lbl:'HOY · CRÍT.',col:'rgba(255,51,85,.15)',txt:'#ff3355'}:{lbl:'HOY',col:'rgba(240,165,0,.15)',txt:'#f0a500'};
   if(d>=10) return {lbl:'CRÍTICO',col:'rgba(255,51,85,.15)',txt:'#ff3355'};
   if(d>=4)  return {lbl:'ATENCIÓN',col:'rgba(240,165,0,.12)',txt:'#f0a500'};
   return {lbl:'OK',col:'rgba(0,201,122,.1)',txt:'#00c97a'};
 }
 
 function gu(id){return USERS.find(u=>u.id===id)||USERS[0];}
+function guL(id){return USERS.find(u=>u.id===id)||{id:'',name:'Sin asignar',ini:'⚠',color:'#ff3355'};}
 function myC(){return cu.id==='jose'?cases:cases.filter(c=>c.lider===cu.id);}
 function activos(list){return list.filter(c=>c.subestado!=='Finalizado');}
 
@@ -1695,7 +1801,7 @@ function renderLogin(){
       semaforo=`<div style="font-size:9px;color:${col};background:${col}18;border:1px solid ${col}30;padding:2px 7px;border-radius:10px;font-weight:600">${lbl}</div>`;
     }
     const opacidad=u.active===false?'opacity:0.45;':'';
-    return `<button class="ubtn" onclick="selU('${u.id}')" style="${opacidad}">
+    return `<button class="ubtn" onclick="selU('${jsa(u.id)}')" style="${opacidad}">
       <div class="uav" style="background:${u.color}20;color:${u.color}">${u.ini}</div>
       <div class="user-info"><div class="uname">${u.name}</div><div class="urole">${u.role}${u.active===false?' · Inactiva':''}</div></div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px">
@@ -1738,7 +1844,8 @@ async function doLogin(){
   document.getElementById('clist').innerHTML=`<div class="empty"><div class="empty-icon">⏳</div><div class="empty-txt">Cargando casos desde la nube…</div></div>`;
 
   try{
-    cases=await loadC();
+    cases=await ((window._precargaCasos&&Date.now()-(window._precargaTs||0)<60000)?window._precargaCasos:loadC());
+    window._precargaCasos=null;
     casesLoaded=true;
     casesIdsAlInicio=new Set(cases.map(c=>c.id));
   }catch(e){
@@ -1746,7 +1853,7 @@ async function doLogin(){
     cases=[];casesLoaded=true;
   }
 
-  try{ hist=await loadH(); if(hist.length>0) lastHistId=hist[0].id||0; }catch(e){hist=[];}
+  try{ hist=await loadH(); lastHistId=hist.reduce((m,h)=>Math.max(m,h.id||0),0); }catch(e){hist=[];}
   try{ compromisos=await loadCompromisosDB(); }catch(e){compromisos=[];}
   try{ await loadChecklists(); }catch(e){}
 
@@ -1788,7 +1895,7 @@ function checkAlerts(){
 
   const bar=document.getElementById('alertbar');
   let msg=[];
-  if(hoy>0) msg.push(`<span>${hoy} caso${hoy>1?'s':''}</span> ${hoy>1?'requieren':'requiere'} respuesta hoy (plazo de 3 días vencido)`);
+  if(hoy>0) msg.push(`<span style="cursor:pointer;text-decoration:underline" onclick="sf('hoy');sw('casos')">🔔 ${hoy} caso${hoy>1?'s':''} con respuesta hoy</span>`);
   if(rev>0) msg.push(`<span>${rev} caso${rev>1?'s':''}</span> llevan +2 días en revisión del área — ¡revísalos!`);
   if(inactivos>0) msg.push(`<span style="cursor:pointer;text-decoration:underline;color:var(--pur)" onclick="sf('criticos');sw('casos')">🔕 ${inactivos} caso${inactivos>1?'s':''} sin actividad +15 días</span>`);
   if(sinLider>0) msg.push(`<span style="cursor:pointer;text-decoration:underline" onclick="sf('sinlider');sw('casos')">👤 ${sinLider} caso${sinLider>1?'s':''} sin líder asignado</span>`);
@@ -1806,6 +1913,9 @@ function sw(name){
   document.querySelectorAll('.vc').forEach(v=>v.classList.remove('on'));
   document.getElementById('vc-'+name).classList.add('on');
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',(t.getAttribute('onclick')||'').includes("sw('"+name+"')")));
+  {const on=document.querySelector('.tabs .tab.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
+  if(name==='bandeja') renderBandeja();
+  if(name==='teams') renderTeamsReview();
   if(name==='todos') renderTodos();
   if(name==='kanban') renderKanban();
   if(name==='eisenhower') renderEisenhower();
@@ -1815,8 +1925,9 @@ function sw(name){
   if(name==='checklist') renderChecklist();
   
   if(name==='directorio') renderDirectorio();
+  if(name==='consultorio') renderConsultorio();
   if(name==='otras-areas') renderOtrasAreas();
-  
+  if(name==='proformas') renderProformas();
   if(name==='compromisos'){loadCompromisosDB().then(d=>{compromisos=d;renderCompromisos();});}
   if(name==='noticias') loadNoticias();
 }
@@ -1843,16 +1954,16 @@ function getEisenhowerCuadrant(c){
 }
 
 function eisCardHtml(c, color){
-  const u=gu(c.lider||'');
+  const u=guL(c.lider);
   const d=dias(c.fecha);
-  return `<div class="eis-card" style="border-color:${color}" onclick="openAcc('${c.id}')">
-    <div class="eis-cid">${c.id}</div>
-    <div class="eis-cusu">${c.usuario||'—'}</div>
-    <div class="eis-cest">👤 ${c.estudiante}</div>
+  return `<div class="eis-card" style="border-color:${color}" onclick="openAcc('${jsa(c.id)}')">
+    <div class="eis-cid">${esc(c.id)}</div>
+    <div class="eis-cusu">${esc(c.usuario||'—')}</div>
+    <div class="eis-cest">👤 ${esc(c.estudiante)}</div>
     <div class="eis-cfooter">
       <span style="color:${u.color};font-size:9px">${u.ini} ${u.name.split(' ')[0]}</span>
-      <span style="font-size:10px;color:var(--mut)">${c.solucion}</span>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;color:${d>=30?'#ff3355':d>=15?'#f0a500':'var(--mut)'}">${d}d</span>
+      <span style="font-size:10px;color:var(--mut)">${esc(c.solucion)}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:${d>=30?'#ff3355':d>=15?'#f0a500':'var(--mut)'}" title="Días calendario desde ingreso · días hábiles sin acción">${d}d · <b style="color:${getSem(c).col}">${diasUA(c)}d sin acción</b></span>
     </div>
   </div>`;
 }
@@ -1860,7 +1971,7 @@ function eisCardHtml(c, color){
 function renderEisenhower(){
   const list=activos(myC());
   const q={ui:[],uni:[],nui:[],nuni:[]};
-  list.forEach(c=>{q[getEisenhowerCuadrant(c)].push(c);});
+  list.sort((a,b)=>diasUA(b)-diasUA(a)).forEach(c=>{q[getEisenhowerCuadrant(c)].push(c);});
 
   // Sort each quadrant by days desc
   Object.keys(q).forEach(k=>q[k].sort((a,b)=>dias(b.fecha)-dias(a.fecha)));
@@ -1969,23 +2080,23 @@ function renderBandeja(){
         const enviado=bandejaEnviados.has(c.id);
         const d=diasUA(c);
         const sc=getSubColor(c.subestado);
-        return `<div class="bj-card${enviado?' enviado':''}" id="bj-${c.id}">
+        return `<div class="bj-card${enviado?' enviado':''}" id="bj-${esc(c.id)}">
           <div>
-            <div class="bj-rad">${c.id}</div>
-            <div class="bj-est">${c.usuario||'—'}</div>
-            <div class="bj-sub">👤 ${c.estudiante}</div>
-            <div style="margin-top:6px"><span class="tr-badge" style="background:${sc.bg};color:${sc.col}">${c.subestado.length>30?c.subestado.slice(0,28)+'…':c.subestado}</span></div>
+            <div class="bj-rad">${esc(c.id)}</div>
+            <div class="bj-est">${esc(c.usuario||'—')}</div>
+            <div class="bj-sub">👤 ${esc(c.estudiante)}</div>
+            <div style="margin-top:6px"><span class="tr-badge" style="background:${sc.bg};color:${sc.col}">${esc(c.subestado.length>30?c.subestado.slice(0,28)+'…':c.subestado)}</span></div>
             <div style="font-family:'DM Mono',monospace;font-size:11px;margin-top:4px;color:${d>=10?'var(--red)':'var(--gold)'}">${d}d sin actividad</div>
           </div>
           <div>
-            ${msg?`<div class="bj-msg" id="bjmsg-${c.id}">${msg}</div>
-            <button style="font-size:10px;color:var(--mut);background:none;border:none;cursor:pointer;margin-top:4px" onclick="document.getElementById('bjmsg-${c.id}').classList.toggle('expanded');this.textContent=this.textContent==='Ver más'?'Ver menos':'Ver más'">Ver más</button>`
+            ${msg?`<div class="bj-msg" id="bjmsg-${esc(c.id)}">${esc(msg)}</div>
+            <button style="font-size:10px;color:var(--mut);background:none;border:none;cursor:pointer;margin-top:4px" onclick="document.getElementById('bjmsg-${jsa(c.id)}').classList.toggle('expanded');this.textContent=this.textContent==='Ver más'?'Ver menos':'Ver más'">Ver más</button>`
             :`<div style="font-size:11px;color:var(--mut);padding:10px">Sin mensaje proforma para este estado</div>`}
           </div>
           <div class="bj-actions">
-            ${msg?`<button class="bj-btn bj-btn-copy" onclick="copyBandeja('${c.id}')">📋 Copiar</button>`:''}
-            <button class="bj-btn bj-btn-ok" onclick="marcarEnviado('${c.id}')">✅ Enviado</button>
-            <button class="bj-btn bj-btn-skip" onclick="document.getElementById('bj-${c.id}').style.display='none'">Ocultar</button>
+            ${msg?`<button class="bj-btn bj-btn-copy" onclick="copyBandeja('${jsa(c.id)}')">📋 Copiar</button>`:''}
+            <button class="bj-btn bj-btn-ok" onclick="marcarEnviado('${jsa(c.id)}')">✅ Enviado</button>
+            <button class="bj-btn bj-btn-skip" onclick="document.getElementById('bj-${jsa(c.id)}').style.display='none'">Ocultar</button>
           </div>
         </div>`;
       }).join('')}
@@ -2016,7 +2127,7 @@ async function marcarEnviado(id){
     };
     if(map[c.subestado]){
       c.subestado=map[c.subestado];
-      c.fechaUltimaAccion=new Date().toISOString().split('T')[0];
+      c.fechaUltimaAccion=hoyISO();
       await saveC(id);
       hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:id,estudiante:c.estudiante,accion:'Mensaje enviado por bandeja',subestado:c.subestado});
       await saveH();
@@ -2061,12 +2172,12 @@ function renderTeamsReview(){
 
   el.innerHTML=`
     <!-- Header -->
-    <div style="display:grid;grid-template-columns:65px 110px 1fr 100px auto;gap:10px;padding:8px 16px;font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--s2);border-radius:8px;margin-bottom:8px">
+    <div class="tr-head" style="display:grid;grid-template-columns:65px 110px 1fr 100px auto;gap:10px;padding:8px 16px;font-size:9px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--s2);border-radius:8px;margin-bottom:8px">
       <span>Ingreso</span><span>Radicado</span><span>Estudiante · Usuario</span><span>Subestado</span><span>¿Qué pasó en Teams?</span>
     </div>
     ${list.map(c=>{
       const sc=getSubColor(c.subestado);
-      const u=gu(c.lider||'');
+      const u=guL(c.lider);
       const d=diasUA(c);
       const esPrimerAviso=c.subestado.includes('primer aviso')||c.subestado==='Esperando notificación por Teams';
       const esSegundoAviso=c.subestado.includes('segundo aviso');
@@ -2076,22 +2187,22 @@ function renderTeamsReview(){
       // Botones según el estado
       let btns='';
       if(esRevision){
-        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${c.id}','revision_done')">🔍 Revisé</button>
-              <button class="tr-btn tr-btn-si" onclick="trAccion('${c.id}','aprobado_doc')">🎉 Aprobé</button>`;
+        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${jsa(c.id)}','revision_done')">🔍 Revisé</button>
+              <button class="tr-btn tr-btn-si" onclick="trAccion('${jsa(c.id)}','aprobado_doc')">🎉 Aprobé</button>`;
       } else if(esAprobado){
-        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${c.id}','docs_cargados')">📤 Subió docs</button>
-              <button class="tr-btn tr-btn-no" onclick="trAccion('${c.id}','cargue_emma')">⏳ No subió</button>`;
+        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${jsa(c.id)}','docs_cargados')">📤 Subió docs</button>
+              <button class="tr-btn tr-btn-no" onclick="trAccion('${jsa(c.id)}','cargue_emma')">⏳ No subió</button>`;
       } else {
-        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${c.id}','respondio')">✅ Respondió</button>`;
-        if(esPrimerAviso) btns+=`<button class="tr-btn tr-btn-no" onclick="trAccion('${c.id}','sin_doc_1')">⏳ Sin resp.</button>`;
-        if(esSegundoAviso) btns+=`<button class="tr-btn tr-btn-2do" onclick="trAccion('${c.id}','sin_doc_2')">🔴 2do aviso</button>`;
-        btns+=`<button class="tr-btn tr-btn-rev" onclick="trAccion('${c.id}','reasignar')">🔄 Abandono</button>`;
+        btns=`<button class="tr-btn tr-btn-si" onclick="trAccion('${jsa(c.id)}','respondio')">✅ Respondió</button>`;
+        if(esPrimerAviso) btns+=`<button class="tr-btn tr-btn-no" onclick="trAccion('${jsa(c.id)}','sin_doc_1')">⏳ Sin resp.</button>`;
+        if(esSegundoAviso) btns+=`<button class="tr-btn tr-btn-2do" onclick="trAccion('${jsa(c.id)}','sin_doc_2')">🔴 2do aviso</button>`;
+        btns+=`<button class="tr-btn tr-btn-rev" onclick="trAccion('${jsa(c.id)}','reasignar')">🔄 Abandono</button>`;
       }
 
-      return `<div class="tr-card" id="tr-${c.id}">
-        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${c.fecha?c.fecha.slice(5).replace('-','/'):'—'}</span>
+      return `<div class="tr-card" id="tr-${esc(c.id)}">
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${esc(c.fecha?c.fecha.slice(5).replace('-','/'):'—')}</span>
         <div>
-          <div class="rad">${c.id}</div>
+          <div class="rad">${esc(c.id)}</div>
           <div style="display:flex;align-items:center;gap:4px;margin-top:2px">
             <div class="uav" style="width:16px;height:16px;font-size:7px;background:${u.color}20;color:${u.color};border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">${u.ini}</div>
             <span style="font-size:10px;color:var(--mut)">${u.name.split(' ')[0]}</span>
@@ -2099,14 +2210,14 @@ function renderTeamsReview(){
         </div>
         <div>
           <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
-            <span style="font-size:11px;font-weight:500;cursor:pointer;text-decoration:underline dotted;color:var(--txt)" onclick="event.stopPropagation();verPerfilEstudiante('${c.estudiante}')" title="Ver historial del estudiante">${c.estudiante}</span>
-            ${c.estudianteAnterior?`<span style="font-size:9px;background:rgba(155,89,255,.15);color:var(--pur);border:1px solid rgba(155,89,255,.3);border-radius:4px;padding:1px 5px;white-space:nowrap" title="Antes: ${c.estudianteAnterior}">🔄 Reasignado</span>`:''}
+            <span style="font-size:11px;font-weight:500;cursor:pointer;text-decoration:underline dotted;color:var(--txt)" onclick="event.stopPropagation();verPerfilEstudiante('${jsa(c.estudiante)}')" title="Ver historial del estudiante">${esc(c.estudiante)}</span>
+            ${c.estudianteAnterior?`<span style="font-size:9px;background:rgba(155,89,255,.15);color:var(--pur);border:1px solid rgba(155,89,255,.3);border-radius:4px;padding:1px 5px;white-space:nowrap" title="Antes: ${esc(c.estudianteAnterior)}">🔄 Reasignado</span>`:''}
           </div>
-          <div style="font-size:10px;color:var(--mut)">${c.usuario||'—'}</div>
-          ${c.estudianteAnterior?`<div style="font-size:9px;color:var(--mut);margin-top:1px">ant: ${c.estudianteAnterior.split(' ').slice(0,2).join(' ')}</div>`:''}
+          <div style="font-size:10px;color:var(--mut)">${esc(c.usuario||'—')}</div>
+          ${c.estudianteAnterior?`<div style="font-size:9px;color:var(--mut);margin-top:1px">ant: ${esc(c.estudianteAnterior.split(' ').slice(0,2).join(' '))}</div>`:''}
           <div style="font-family:'DM Mono',monospace;font-size:10px;color:${d>=10?'var(--red)':d>=4?'var(--gold)':'var(--mut)'};margin-top:2px">${d}d</div>
         </div>
-        <div><span class="tr-badge" style="background:${sc.bg};color:${sc.col};font-size:9px">${c.subestado.length>25?c.subestado.slice(0,23)+'…':c.subestado}</span></div>
+        <div><span class="tr-badge" style="background:${sc.bg};color:${sc.col};font-size:9px">${esc(c.subestado.length>25?c.subestado.slice(0,23)+'…':c.subestado)}</span></div>
         <div class="tr-btns">${btns}</div>
       </div>`;
     }).join('')}
@@ -2119,13 +2230,13 @@ async function trAccion(id, accionId){
   if(!c) return;
   const a=ACCIONES.find(x=>x.id===accionId);
   if(!a) return;
-  const today=new Date().toISOString().split('T')[0];
+  const today=hoyISO();
 
   if(a.avanza){
-    if(accionId==='docs_cargados') c.subestado='Finalizado';
+    if(accionId==='docs_cargados'){c.subestado='Finalizado';await crearChecklistSiNecesario(id);}
     else if(accionId==='aprobado_doc') c.subestado='Aprobado por el area (a espera de carga de documentos en Emma)';
     else if(accionId==='revision_done'){
-      c.subestado='Se espera documento del estudiante (primer aviso)';
+      if(c.subestado==='En revision de area') c.subestado='Se espera documento del estudiante (primer aviso)';
       c.correcciones=(c.correcciones||0)+1;
     }
     else if(accionId==='respondio'){
@@ -2136,7 +2247,9 @@ async function trAccion(id, accionId){
         'Se espera documento del estudiante (primer aviso)':'En revision de area',
         'Se espera documento del estudiante (segundo aviso)':'En revision de area',
       };
-      c.subestado=map[c.subestado]||c.subestado;
+      if(c.solucion==='Solicitud de conciliación'&&c.subestado==='Esperando notificación por Teams') map[c.subestado]='SA: esperando prueba de envío al usuario';
+      if(!map[c.subestado]){showToast('⚠️ Desde "'+c.subestado+'" registra la acción desde el caso (botón Acción)');return;}
+      c.subestado=map[c.subestado];
     }
     c.fechaUltimaAccion=today;
   } else {
@@ -2181,20 +2294,20 @@ async function loadEmmaAlerts(){
         ? `<span style="font-size:10px;color:var(--mut);background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:2px 8px">${horasTranscurridas}h</span>`
         : `<span style="font-size:10px;color:var(--gold);background:rgba(240,165,0,.1);border:1px solid rgba(240,165,0,.25);border-radius:10px;padding:2px 8px" title="Disponible para descartar a las 24h">⏱ ${horasTranscurridas}h</span>`;
       const descartarBtn=puedeDescartar
-        ? `<button class="emma-alert-btn" style="background:transparent;border:1px solid var(--bd);color:var(--mut);margin-right:6px" onclick="descartarEmmaAlert('${a.id}')" title="Han pasado más de 24h — puedes descartarlo">✕ Descartar</button>`
+        ? `<button class="emma-alert-btn" style="background:transparent;border:1px solid var(--bd);color:var(--mut);margin-right:6px" onclick="descartarEmmaAlert('${jsa(a.id)}')" title="Han pasado más de 24h — puedes descartarlo">✕ Descartar</button>`
         : '';
       return `
       <div class="emma-alert-card">
         <div style="display:flex;align-items:center;gap:8px">
           <div>
-            <div class="emma-alert-date">📅 ${a.fecha}</div>
+            <div class="emma-alert-date">📅 ${esc(a.fecha)}</div>
             <div class="emma-alert-label">Caso nuevo en Emma — sin radicado</div>
           </div>
           ${contadorHtml}
         </div>
         <div style="display:flex;align-items:center;gap:0">
           ${descartarBtn}
-          <button class="emma-alert-btn" onclick="doLoginYRegistrar('${a.id}')">+ Registrar caso</button>
+          <button class="emma-alert-btn" onclick="doLoginYRegistrar('${jsa(a.id)}')">+ Registrar caso</button>
         </div>
       </div>`;
     }).join('');
@@ -2227,7 +2340,7 @@ async function doLoginYRegistrar(emmaAlertId){
     openAdd();
     // Pre-llenar fecha con hoy
     const fec=document.getElementById('a-fec');
-    if(fec) fec.value=new Date().toISOString().split('T')[0];
+    if(fec) fec.value=hoyISO();
     // Marcar alerta como documentada cuando guarden
     window._emmaAlertPendiente=emmaAlertId;
     showToast('📋 Completa los datos del caso de Emma');
@@ -2237,11 +2350,6 @@ async function doLoginYRegistrar(emmaAlertId){
 // Llamada desde Power Automate — registrar nueva alerta de Emma
 // Power Automate hace POST a Supabase directamente con:
 // { "fecha": "2026-05-12", "documentado": false }
-async function registrarAlertaEmma(fecha){
-  try{
-    await sb.from('emma_alerts').insert({fecha:fecha||new Date().toISOString().split('T')[0],documentado:false});
-  }catch(e){}
-}
 let checklists={};
 let ckEditId=null;
 
@@ -2316,11 +2424,11 @@ function renderChecklist(){
   if(!list.length){el.innerHTML=`<div class="empty"><div class="empty-icon">✅</div><div class="empty-txt">No hay casos con estos filtros</div></div>`;return;}
   const check=(v)=>`<div class="ck-check ${v?'ck-ok':'ck-no'}">${v?'✓':'✗'}</div>`;
   el.innerHTML=list.map(c=>{
-    const ck=checklists[c.id]||{};const pct=ckCompletoPct(ck);const u=gu(c.lider||'');
+    const ck=checklists[c.id]||{};const pct=ckCompletoPct(ck);const u=guL(c.lider);
     const barColor=pct===100?'var(--grn)':pct>=60?'var(--gold)':'var(--red)';
-    return `<div class="tr2" style="grid-template-columns:110px 160px 100px 90px 90px 90px 90px 90px 90px 60px;cursor:default;align-items:center" onclick="openChecklistModal('${c.id}')">
-      <span class="rad">${c.id}</span>
-      <span style="font-size:11px">${c.estudiante}</span>
+    return `<div class="tr2" style="grid-template-columns:110px 160px 100px 90px 90px 90px 90px 90px 90px 60px;cursor:default;align-items:center" onclick="openChecklistModal('${jsa(c.id)}')">
+      <span class="rad">${esc(c.id)}</span>
+      <span style="font-size:11px">${esc(c.estudiante)}</span>
       <span style="display:flex;align-items:center;gap:4px"><div class="uav" style="width:20px;height:20px;font-size:8px;background:${u.color}20;color:${u.color};border-radius:50%;display:flex;align-items:center;justify-content:center">${u.ini}</div><span style="font-size:10px">${u.name.split(' ')[0]}</span></span>
       <span style="justify-self:center">${check(ck.doc)}</span>
       <span style="justify-self:center">${check(ck.aprobado)}</span>
@@ -2328,7 +2436,7 @@ function renderChecklist(){
       <span style="justify-self:center">${check(ck.carta)}</span>
       <span style="justify-self:center">${check(ck.encuesta)}</span>
       <span><div style="background:var(--bd);border-radius:4px;height:6px;overflow:hidden;margin-bottom:3px"><div style="background:${barColor};width:${pct}%;height:100%;border-radius:4px"></div></div><div style="font-size:9px;color:${barColor};font-weight:600;font-family:'DM Mono',monospace">${pct}%</div></span>
-      <span><button class="actbtn" onclick="event.stopPropagation();openChecklistModal('${c.id}')">✏️</button></span>
+      <span><button class="actbtn" onclick="event.stopPropagation();openChecklistModal('${jsa(c.id)}')">✏️</button></span>
     </div>`;
   }).join('');
 }
@@ -2342,11 +2450,11 @@ function buscarEstudiante(q, listId){
   if(!matches.length){list.style.display='none';return;}
   list.innerHTML=matches.map(d=>`
     <div style="padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid var(--bd)"
-      onmousedown="selEstudiante('${d.nombre}','${d.correo}','${listId}')"
+      onmousedown="selEstudiante('${jsa(d.nombre)}','${jsa(d.correo)}','${jsa(listId)}')"
       onmouseover="this.style.background='var(--s3)'"
       onmouseout="this.style.background=''">
-      <div style="font-weight:500">${d.nombre}</div>
-      <div style="font-size:10px;color:var(--mut)">${d.correo}</div>
+      <div style="font-weight:500">${esc(d.nombre)}</div>
+      <div style="font-size:10px;color:var(--mut)">${esc(d.correo)}</div>
     </div>`).join('');
   list.style.display='block';
 }
@@ -2368,15 +2476,8 @@ function selEstudiante(nombre, correo, listId){
   document.getElementById(listId).style.display='none';
 }
 
-function generarMsgSAModal(){
-  const subtipo=document.getElementById('sa-subtipo-modal')?.value;
-  if(!subtipo) return;
-  const c=cases.find(x=>x.id===caseId);
-  if(!c) return;
-  const n=c.estudiante.split(' ').slice(0,2).join(' ');
-  const r=c.id;
-  const u=c.usuario||'el usuario';
-
+// ── Mensaje SA para el usuario, por tipo de conciliación ──
+function saMsgsUsuario(n,r,u){
   const intro=(tipo)=>`Buenos días, ${n}:\n\nEl radicado ${r} es una Solicitud de Audiencia de Conciliación por ${tipo}. Copia el siguiente mensaje y envíaselo al usuario ${u} HOY MISMO, sin modificarlo.\n\n━━━━━ MENSAJE PARA EL USUARIO ━━━━━\n\nBuenos días, señor(a) ${u}. Le escribo de parte del Consultorio Jurídico del Área Penal de la Universidad de la Costa. Su caso radicado ${r} ha sido asignado para gestión. Para iniciar la Solicitud de Audiencia de Conciliación necesito que me envíe en un solo mensaje y en máximo 5 días la siguiente información:\n`;
 
   const datosP=`
@@ -2509,6 +2610,19 @@ ${datosP}
 • Qué quiere obtener
 `+cierre,
   };
+  return msgs;
+}
+
+function generarMsgSAModal(){
+  const subtipo=document.getElementById('sa-subtipo-modal')?.value;
+  if(!subtipo) return;
+  const c=cases.find(x=>x.id===caseId);
+  if(!c) return;
+  const n=c.estudiante.split(' ').slice(0,2).join(' ');
+  const r=c.id;
+  const u=c.usuario||'el usuario';
+
+  const msgs=saMsgsUsuario(n,r,u);
 
   const msg=msgs[subtipo]||msgs.deudas;
   document.getElementById('sa-msg-txt').textContent=msg;
@@ -2541,14 +2655,16 @@ async function reversarAccion(id){
   if(!confirm(`↩ Reversar "${actual.accion}"\n\nEl caso volverá a: "${subAnterior}"\n\n¿Continuar?`)) return;
 
   // Revertir en memoria
+  const subPrev=c.subestado, fuaPrev=c.fechaUltimaAccion;
   c.subestado=subAnterior;
-  c.fechaUltimaAccion=anterior.ts||c.fecha;
-
+  c.fechaUltimaAccion=anterior.ts?hoyISO(new Date(anterior.ts)):c.fecha;
+  localSaved.set(id,Date.now());
   // Guardar en Supabase
-  await sb.from('casos').update({
+  const{error:revErr}=await sb.from('casos').update({
     subestado:subAnterior,
-    fecha_ultima_accion:anterior.ts||c.fecha
+    fecha_ultima_accion:c.fechaUltimaAccion
   }).eq('id',id);
+  if(revErr){c.subestado=subPrev;c.fechaUltimaAccion=fuaPrev;localSaved.delete(id);alert('⚠️ No se pudo reversar: '+revErr.message);return;}
 
   // Registrar la reversión en el historial
   const entrada={
@@ -2565,7 +2681,7 @@ async function reversarAccion(id){
     accion:entrada.accion,
     subestado:subAnterior
   });
-  hist.unshift(entrada);
+  hist.unshift({...entrada,_saved:true});
 
   cm('mod-accion');
   render();
@@ -2604,7 +2720,9 @@ function procesarExcelEmma(file){
       const data=new Uint8Array(e.target.result);
       const wb=XLSX.read(data,{type:'array'});
       const ws=wb.Sheets[wb.SheetNames[0]];
-      const rows=XLSX.utils.sheet_to_json(ws,{defval:''});
+      const rows=XLSX.utils.sheet_to_json(ws,{defval:''}).map(o=>{const n={};for(const k in o)n[k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()]=o[k];return n;});
+      const _falt=['Radicado','Area de derecho','Estado','Fecha de registro','Nombre del solicitante'].filter(k=>!rows.length||!(k in rows[0]));
+      if(_falt.length){showToast('⚠️ Este Excel no es el Informe integral de Emma. Faltan columnas: '+_falt.join(', '),8000);return;}
 
       // 1. Filtrar solo PENAL, excluir Rechazados y Centro Conciliación
       const ESTADOS_EXCLUIR=new Set(['Centro Conciliación','Rechazada','Rechazado','No tramitada','Desistida']);
@@ -2617,16 +2735,17 @@ function procesarExcelEmma(file){
           return area.includes('PENAL') && !ESTADOS_EXCLUIR.has(estado);
         })
         .map(r=>{
-          const rad=(r['Radicado']||'').replace('Radicado ','').trim();
+          const rad=String(r['Radicado']||'').replace(/^\s*radicado\s*/i,'').replace(/\s+/g,'').toUpperCase();
           const usuario=(r['Nombre del solicitante']||'').trim().toUpperCase();
           const estudiante=(r['Usuario asignado']||r['Estudiante asignado']||'').trim();
-          const fecha=(r['Fecha de registro']||'').toString().split('T')[0].split(' ')[0];
+          const fecha=normFechaEmma(r['Fecha de registro']);
           const estadoEmma=(r['Estado']||'').trim();
           // Centro Conciliación cuenta como Finalizado
           const esFinalizado=ESTADOS_FINALIZADO_EMMA.has(estadoEmma);
           return{rad,usuario,estudiante,fecha,estadoEmma,esFinalizado,solucion:'Por definir'};
         })
-        .filter(r=>r.rad.startsWith('SC-'));
+        .filter(r=>r.rad.startsWith('SC-'))
+        .filter((r,i,a)=>a.findIndex(x=>x.rad===r.rad)===i);
 
       // 2. Clasificar en 3 grupos
       const FINALIZADOS_CLAUDIA=new Set([
@@ -2654,17 +2773,14 @@ function procesarExcelEmma(file){
       const otrasAreasRows=rows.filter(r=>{
         const area=(r['Area de derecho']||'').toUpperCase();
         const estado=(r['Estado']||'').trim();
-        const rad=(r['Radicado']||'').replace('Radicado ','').trim();
+        const rad=String(r['Radicado']||'').replace(/^\s*radicado\s*/i,'').replace(/\s+/g,'').toUpperCase();
         return !area.includes('PENAL')&&!ESTADOS_EXCLUIR.has(estado)&&rad.startsWith('SC-')&&!ESTADOS_FINALIZADO_EMMA.has(estado);
       }).map(r=>{
-        const rad=(r['Radicado']||'').replace('Radicado ','').trim();
+        const rad=String(r['Radicado']||'').replace(/^\s*radicado\s*/i,'').replace(/\s+/g,'').toUpperCase();
         const usuario=(r['Nombre del solicitante']||'').trim().toUpperCase();
-        const fecha=(r['Fecha de registro']||'').toString().split('T')[0].split(' ')[0];
+        const fecha=normFechaEmma(r['Fecha de registro']);
         const areaRaw=(r['Area de derecho']||'').toUpperCase().trim();
-        let area=null;
-        if(areaRaw.includes('COMERCIAL')) area='COMERCIAL';
-        else if(areaRaw.includes('SEGURIDAD')) area='SEGURIDAD SOCIAL';
-        else if(areaRaw.includes('LABORAL')) area='LABORAL';
+        let area=areaNoticia(areaRaw); if(AREAS_APP.includes(area)) area=null;
         return{rad,usuario,fecha,area};
       }).filter(x=>x.area);
       if(otrasAreasRows.length>0) guardarNoticiasAreas(otrasAreasRows);
@@ -2719,11 +2835,11 @@ function renderImportList(){
     const col=colors[r.tipo];
     return `<div class="tr2" style="grid-template-columns:30px 110px 200px 180px 120px 100px;align-items:center">
       <span><input type="checkbox" ${r.sel?'checked':''} onchange="importRows[${i}].sel=this.checked" style="accent-color:${col}"></span>
-      <span class="rad" style="color:${col}">${r.rad}</span>
-      <span style="font-size:11px">${r.usuario}</span>
-      <span style="font-size:10px;color:var(--mut)">${subActual}</span>
-      <span style="font-size:10px;font-weight:600;color:${col}">${r.estadoEmma}</span>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${r.fecha}</span>
+      <span class="rad" style="color:${col}">${esc(r.rad)}</span>
+      <span style="font-size:11px">${esc(r.usuario)}</span>
+      <span style="font-size:10px;color:var(--mut)">${esc(subActual)}</span>
+      <span style="font-size:10px;font-weight:600;color:${col}">${esc(r.estadoEmma)}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${esc(r.fecha)}</span>
     </div>`;
   };
 
@@ -2763,8 +2879,14 @@ async function importarSeleccionados(){
   if(!sel.length){showToast('⚠️ No hay casos seleccionados');return;}
 
   showToast('⏳ Procesando '+sel.length+' casos…');
-  let finalizados=0, agregados=0;
-  const today=new Date().toISOString().split('T')[0];
+  let finalizados=0, agregados=0, omitidos=0;
+  const _ids=[...new Set(sel.filter(r=>r.tipo!=='v1').map(r=>r.rad))], _ya=new Set();
+  for(let i=0;i<_ids.length;i+=100){
+    const{data:ex,error:exErr}=await sb.from('casos').select('id,area,estado').in('id',_ids.slice(i,i+100));
+    if(exErr){showToast('⚠️ No se pudo verificar duplicados: '+exErr.message);return;}
+    (ex||[]).forEach(e=>{if(!(e.estado==='NOTIFICADA'&&AREAS_APP.includes(e.area)))_ya.add(e.id);});
+  }
+  const today=hoyISO();
 
   for(const r of sel){
     if(r.tipo==='v1'){
@@ -2780,18 +2902,19 @@ async function importarSeleccionados(){
       }
     } else {
       // v2 y v3: agregar como nuevo
+      if(_ya.has(r.rad)||cases.some(x=>x.id===r.rad)){omitidos++;continue;}
       const subestado=r.tipo==='v2'?'Finalizado':'Esperando notificación por Teams';
       // Intentar resolver nombre completo desde directorio
-      const dirMatch=getEstudianteByUsuario(r.usuario);
-      const nombreEst=dirMatch?dirMatch.nombre:(r.estudiante||r.usuario);
+      const dirMatch=getEstudianteByUsuario(r.estudiante);
+      const nombreEst=dirMatch?dirMatch.nombre:(r.estudiante||'');
       const nuevoCase={
         id:r.rad, usuario:r.usuario, estudiante:nombreEst,
         lider:'', solucion:r.solucion||'Por definir', subestado,
-        fecha:r.fecha, periodo:periodoActual(), correcciones:0,
+        fecha:r.fecha||hoyISO(), periodo:periodoDe(r.fecha), correcciones:0,
         fechaUltimaAccion:r.fecha, estado:'ASIGNADA'
       };
       cases.push(nuevoCase);
-      await saveC(r.rad);
+      if(!(await saveC(r.rad))){cases=cases.filter(x=>x!==nuevoCase);continue;}
       hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:r.rad,
         estudiante:nombreEst,accion:'Importado desde Emma'+(dirMatch?' — nombre resuelto desde directorio':''),subestado});
       agregados++;
@@ -2814,6 +2937,7 @@ async function importarSeleccionados(){
   const msg=[];
   if(finalizados) msg.push(`${finalizados} finalizados`);
   if(agregados) msg.push(`${agregados} importados`);
+  if(omitidos) msg.push(`${omitidos} omitidos (ya existían)`);
   showToast('✅ '+msg.join(' · '));
 }
 function filterByStudent(nombre){
@@ -2852,7 +2976,14 @@ function openEdit(id){
 async function saveEdit(){
   const c=cases.find(x=>x.id===editId);
   if(!c) return;
-  const nuevoRad=document.getElementById('edit-rad-input').value.trim().toUpperCase();
+  const nuevoRad=document.getElementById('edit-rad-input').value.trim().toUpperCase().replace(/\s+/g,'');
+  if(!document.getElementById('edit-fecha').value){showToast('⚠️ La fecha de ingreso es obligatoria');return;}
+  if(nuevoRad&&nuevoRad!==editId){
+    if(cases.some(x=>x.id===nuevoRad)){showToast('⚠️ Ya existe un caso con el radicado '+nuevoRad);return;}
+    const{data:ex,error:exErr}=await sb.from('casos').select('id,area,estado').eq('id',nuevoRad).maybeSingle();
+    if(exErr||ex){showToast('⚠️ '+(ex?nuevoRad+' ya existe en '+ex.area:'No se pudo verificar: '+exErr.message));return;}
+    if(!confirm('¿Cambiar el radicado '+editId+' → '+nuevoRad+'?'))return;
+  }
   c.usuario=document.getElementById('edit-usu').value.trim().toUpperCase();
   c.estudiante=document.getElementById('edit-est').value.trim().toUpperCase();
   c.periodo=document.getElementById('edit-per').value;
@@ -2860,11 +2991,18 @@ async function saveEdit(){
   c.solucion=document.getElementById('edit-sol').value||c.solucion;
   // Si cambió el radicado
   if(nuevoRad&&nuevoRad!==editId){
-    // Cambiar ID: eliminar viejo, insertar nuevo
-    const{error}=await sb.from('casos').delete().eq('id',editId);
-    if(!error){c.id=nuevoRad;editId=nuevoRad;}
-  }
-  await saveC(editId);
+    // Cambiar ID: primero insertar el nuevo, luego borrar el viejo y mover sus dependencias
+    const viejo=editId; c.id=nuevoRad;
+    if(!(await saveC(nuevoRad))){c.id=viejo;return;}
+    editId=nuevoRad; localSaved.set(viejo,Date.now());
+    const{error}=await sb.from('casos').delete().eq('id',viejo);
+    if(error) alert('⚠️ Se creó '+nuevoRad+' pero no se pudo borrar '+viejo+': '+error.message);
+    let{error:hErr}=await sb.rpc('claudias_mover_historial',{p_viejo:viejo,p_nuevo:nuevoRad});
+    if(hErr&&/PGRST202|42883/.test(hErr.code||'')) ({error:hErr}=await sb.from('historial').update({case_id:nuevoRad}).eq('case_id',viejo)); // base sin la Fase A
+    if(hErr) alert('⚠️ El radicado cambió, pero el historial quedó en '+viejo+': '+hErr.message);
+    await sb.from('compromisos').update({rad:nuevoRad}).eq('rad',viejo);
+    await sb.from('checklists').update({case_id:nuevoRad}).eq('case_id',viejo);
+  } else if(!(await saveC(editId))) return;
   hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:editId,
     estudiante:c.estudiante,accion:'Caso editado',subestado:c.subestado});
   await saveH();
@@ -2875,7 +3013,7 @@ async function reactivarCaso(){
   const c=cases.find(x=>x.id===editId);
   if(!c) return;
   c.subestado='Esperando notificación por Teams';
-  c.fechaUltimaAccion=new Date().toISOString().split('T')[0];
+  c.fechaUltimaAccion=hoyISO();
   await saveC(editId);
   hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:editId,
     estudiante:c.estudiante,accion:'Caso reactivado',subestado:c.subestado});
@@ -2917,8 +3055,8 @@ async function openHistorialCaso(id){
       <span class="hts">${new Date(h.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>
       <div class="hdot"></div>
       <div>
-        <span style="font-weight:500;font-size:12px">${h.accion}</span>
-        <div style="color:var(--mut);font-size:10px;margin-top:2px">por ${h.usuario} → ${h.subestado}</div>
+        <span style="font-weight:500;font-size:12px">${esc(h.accion)}</span>
+        <div style="color:var(--mut);font-size:10px;margin-top:2px">por ${esc(h.usuario)} → ${esc(h.subestado)}</div>
       </div>
     </div>`).join('');
 }
@@ -2952,15 +3090,15 @@ function renderKanban(){
   const list=activos(myC()).filter(c=>!liderFilt||c.lider===liderFilt);
 
   const board=document.getElementById('kanban-board');
-  board.innerHTML=KANBAN_COLS.map(col=>{
-    const cards=list.filter(c=>c.subestado===col.key);
+  board.innerHTML=[...KANBAN_COLS,{key:'__otros',label:'❔ Otros estados',color:'#8a8aa0'}].map(col=>{
+    const cards=col.key==='__otros'?list.filter(c=>!KANBAN_COLS.some(k=>k.key===c.subestado)):list.filter(c=>c.subestado===col.key);
     if(cards.length===0) return '';
     const cardsHtml=cards.sort((a,b)=>diasUA(b)-diasUA(a)).map(c=>{
-      const sem=getSem(c);const u=gu(c.lider||'');
-      return `<div class="kb-card" onclick="openAcc('${c.id}')">
-        <div class="kb-card-id">${c.id}</div>
-        <div class="kb-card-usu">${c.usuario||'—'}</div>
-        <div class="kb-card-est">👤 ${c.estudiante}</div>
+      const sem=getSem(c);const u=guL(c.lider);
+      return `<div class="kb-card" onclick="openAcc('${jsa(c.id)}')">
+        <div class="kb-card-id">${esc(c.id)}</div>
+        <div class="kb-card-usu">${esc(c.usuario||'—')}</div>
+        <div class="kb-card-est">👤 ${esc(c.estudiante)}</div>
         <div class="kb-card-footer">
           <span class="kb-card-lider" style="color:${u.color}">${u.ini} ${u.name.split(' ')[0]}</span>
           <span class="kb-card-days" style="color:${sem.col}">${sem.lbl}</span>
@@ -2982,15 +3120,6 @@ function renderKanban(){
 // ══════════════════════════════════════════
 //  BUSCADOR GLOBAL (finalizados + activos)
 // ══════════════════════════════════════════
-function buscarGlobal(q){
-  if(!q||q.length<3) return;
-  const ql=q.toLowerCase();
-  const enActivos=cases.filter(c=>c.id.toLowerCase().includes(ql)||c.estudiante.toLowerCase().includes(ql)||(c.usuario||'').toLowerCase().includes(ql));
-  const enFin=cases.filter(c=>c.subestado==='Finalizado'&&(c.id.toLowerCase().includes(ql)||c.estudiante.toLowerCase().includes(ql)));
-  const enHist=hist.filter(h=>h.caseId.toLowerCase().includes(ql)||h.estudiante.toLowerCase().includes(ql));
-  return{activos:enActivos,finalizados:enFin,historial:enHist};
-}
-
 // ══════════════════════════════════════════
 //  INSTRUCCIONES POR TIPO DE CASO
 // ══════════════════════════════════════════
@@ -3079,12 +3208,9 @@ function getInstrucciones(tipo){
 // ══════════════════════════════════════════
 //  COMPROMISOS
 // ══════════════════════════════════════════
-let compromisos=loadCompromisos();
+let compromisos=[];
 let compFilter='todos';
 let compPeriodo='todos';
-
-function loadCompromisos(){try{const r=localStorage.getItem('ac_comp_v1');if(r)return JSON.parse(r);}catch(e){}return[];}
-function saveCompromisos(){try{localStorage.setItem('ac_comp_v1',JSON.stringify(compromisos));}catch(e){}}
 
 function scf(f){
   compFilter=f;
@@ -3106,7 +3232,7 @@ function openAddCompromiso(){
   document.getElementById('c-rad').value='';
   document.getElementById('c-est').value='';
   document.getElementById('c-motivo').value='';
-  document.getElementById('c-fec').value=new Date().toISOString().split('T')[0];
+  document.getElementById('c-fec').value=hoyISO();
   document.getElementById('c-por').value=cu.name;
   document.getElementById('c-resp').value='pendiente';
   document.getElementById('c-tipo').value='compromiso';
@@ -3172,12 +3298,12 @@ function renderCompromisos(){
     const r=respMap[c.resp]||{lbl:c.resp,col:'var(--mut)'};
     const tipoColor=c.tipo==='abandono'?{bg:'rgba(255,51,85,.1)',col:'#ff3355'}:{bg:'rgba(240,165,0,.1)',col:'#f0a500'};
     return `<div class="tr2" style="grid-template-columns:110px 180px 160px 110px 110px 110px 120px 56px;cursor:default">
-      <span class="rad">${c.rad}</span>
-      <span style="font-size:11px;font-weight:500">${c.est}</span>
-      <span style="font-size:11px;color:var(--mut)">${c.motivo||'—'}</span>
+      <span class="rad">${esc(c.rad)}</span>
+      <span style="font-size:11px;font-weight:500">${esc(c.est)}</span>
+      <span style="font-size:11px;color:var(--mut)">${esc(c.motivo||'—')}</span>
       <span><div class="sbadge" style="background:${tipoColor.bg};color:${tipoColor.col}">${c.tipo==='abandono'?'🔴 Abandono':'⚠️ Compromiso'}</div></span>
-      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--mut)">${c.fec||'—'}</span>
-      <span style="font-size:11px;color:var(--mut)">${c.por||'—'}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--mut)">${esc(c.fec||'—')}</span>
+      <span style="font-size:11px;color:var(--mut)">${esc(c.por||'—')}</span>
       <span>
         <select class="fsel" style="padding:3px 7px;font-size:10px;width:100%" onchange="updateCompResp(${c.id},this.value)">
           ${Object.entries(respMap).map(([k,v])=>`<option value="${k}"${k===c.resp?' selected':''}>${v.lbl}</option>`).join('')}
@@ -3251,10 +3377,11 @@ async function guardarEditComp(){
   c.motivo=document.getElementById('c-motivo').value.trim();
   c.resp=document.getElementById('c-resp').value;
   c.por=document.getElementById('c-por').value.trim();
-  await sb.from('compromisos').update({
+  const{error:upErr}=await sb.from('compromisos').update({
     est:c.est, tipo:c.tipo, fec:c.fec,
     motivo:c.motivo, resp:c.resp, por:c.por
   }).eq('id',_compEditId);
+  if(upErr){alert('⚠️ No se guardó la carta: '+upErr.message);compromisos=await loadCompromisosDB();renderCompromisos();return;}
   _compEditId=null;
   // Restaurar modal a modo registro
   document.getElementById('comp-modal-title').textContent='Registrar carta';
@@ -3268,7 +3395,8 @@ async function guardarEditComp(){
 
 async function eliminarComp(id){
   if(!confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')) return;
-  await sb.from('compromisos').delete().eq('id',id);
+  const{error}=await sb.from('compromisos').delete().eq('id',id);
+  if(error){showToast('⚠️ No se pudo eliminar: '+error.message);return;}
   compromisos=compromisos.filter(c=>c.id!==id);
   renderCompromisos();
   showToast('🗑 Registro eliminado');
@@ -3304,21 +3432,27 @@ function renderStats(){
 // ══════════════════════════════════════════
 //  CASES TABLE
 // ══════════════════════════════════════════
+function _nb(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();}
+function _matchCaso(c,q){if(!q)return true;const qr=q.replace(/[^a-z0-9]/g,'');
+  return _nb(c.id).includes(q)||(qr.length>0&&_nb(c.id).replace(/[^a-z0-9]/g,'').includes(qr))||_nb(c.usuario).includes(q)||_nb(c.estudiante).includes(q);}
 function filteredCases(){
-  const q=(document.getElementById('srch')?.value||studentFilter||'').toLowerCase();
+  const q=_nb(document.getElementById('srch')?.value||studentFilter||'');
   let list=activos(myC()).sort((a,b)=>diasUA(b)-diasUA(a));
+  const fsl=document.getElementById('f-lider');
+  if(fsl&&fsl.options.length===2) USERS.filter(u=>u.id!=='jose'&&u.active!==false).forEach(u=>fsl.add(new Option(u.name,u.id)));
+  if(fsl&&fsl.value) list=list.filter(c=>fsl.value==='__none'?!c.lider:c.lider===fsl.value);
   if(filter==='hoy') list=list.filter(needsRespHoy);
   else if(filter==='criticos') list=list.filter(c=>diasUA(c)>=10);
   else if(filter==='atencion') list=list.filter(c=>{const d=diasUA(c);return d>=4&&d<10;});
   else if(filter==='revision') list=list.filter(c=>REVISION_AREA.has(c.subestado));
   else if(filter==='ok') list=list.filter(c=>diasUA(c)<4);
   else if(filter==='sinlider') list=list.filter(c=>!c.lider||c.lider===''||c.lider==='jose');
-  if(q) list=list.filter(c=>c.id.toLowerCase().includes(q)||(c.usuario||'').toLowerCase().includes(q)||c.estudiante.toLowerCase().includes(q));
+  if(q) list=list.filter(c=>_matchCaso(c,q));
   return list;
 }
 
 function rowHtml(c){
-  const sem=getSem(c);const sc=getSubColor(c.subestado);const u=gu(c.lider||'');const urg=urgLabel(c);
+  const sem=getSem(c);const sc=getSubColor(c.subestado);const u=guL(c.lider);const urg=urgLabel(c);
   const corrColor=c.correcciones===0?'var(--mut)':c.correcciones>=3?'#ff3355':'#f0a500';
   const liderHtml=c.lider
     ?`<div class="uav" style="width:22px;height:22px;font-size:9px;background:${u.color}20;color:${u.color};border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">${u.ini}</div><span style="font-size:11px">${u.name.split(' ')[0]}</span>`
@@ -3328,25 +3462,25 @@ function rowHtml(c){
   const fechaCorta=c.fecha?c.fecha.slice(5).replace('-','/'):'—';
   const correoEst=getCorreoEstudiante(c.estudiante);
   const teamsBtnRow=correoEst?`<a href="${teamsLink(correoEst)}" target="_blank" class="actbtn" style="padding:4px 6px;text-decoration:none" title="Abrir chat en Teams">💬</a>`:'';
-  return `<div class="tr2" onclick="openAcc('${c.id}')">
+  return `<div class="tr2" onclick="openAcc('${jsa(c.id)}')">
     <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut);padding-top:3px">${fechaCorta}</span>
-    <span class="rad" style="padding-top:3px">${c.id}</span>
+    <span class="rad" style="padding-top:3px">${esc(c.id)}</span>
     <span style="padding-top:2px">
-      <div style="font-size:11px;font-weight:500;color:var(--txt)">${c.usuario||'—'}</div>
-      <div style="font-size:10px;color:var(--mut);margin-top:1px;cursor:pointer" onclick="event.stopPropagation();filterByStudent('${c.estudiante}')" title="Filtrar por este estudiante">👤 ${c.estudiante}</div>
+      <div style="font-size:11px;font-weight:500;color:var(--txt)">${esc(c.usuario||'—')}</div>
+      <div style="font-size:10px;color:var(--mut);margin-top:1px;cursor:pointer" onclick="event.stopPropagation();filterByStudent('${jsa(c.estudiante)}')" title="Filtrar por este estudiante">👤 ${esc(c.estudiante)}</div>
     </span>
     <span style="display:flex;align-items:flex-start;gap:5px;padding-top:3px">${liderHtml}</span>
-    <span><div class="sbadge" style="background:${sc.bg};color:${sc.col};margin-top:2px"><div class="sdot" style="background:${sc.col};margin-top:3px;flex-shrink:0"></div>${c.subestado}</div></span>
-    <span style="font-size:10px;color:var(--mut);line-height:1.4;padding-top:3px">${c.solucion}</span>
+    <span><div class="sbadge" style="background:${sc.bg};color:${sc.col};margin-top:2px"><div class="sdot" style="background:${sc.col};margin-top:3px;flex-shrink:0"></div>${esc(c.subestado)}</div></span>
+    <span style="font-size:10px;color:var(--mut);line-height:1.4;padding-top:3px">${esc(c.solucion)}</span>
     <span class="dias" style="color:${diasCasoColor};padding-top:3px" title="Días totales del caso">${diasCaso}d</span>
     <span class="dias" style="color:${sem.col};padding-top:3px" title="Días sin actividad">${sem.lbl}</span>
     <span class="corr" style="color:${corrColor};padding-top:3px">${c.correcciones>0?c.correcciones:'—'}</span>
     <span style="padding-top:3px">${urg.lbl?`<span class="urgbadge" style="background:${urg.col};color:${urg.txt}">${urg.lbl}</span>`:''}</span>
     <span style="display:flex;gap:4px;align-items:flex-start;padding-top:2px">
-      <button class="actbtn" onclick="event.stopPropagation();openAcc('${c.id}')">Registrar</button>
+      <button class="actbtn" onclick="event.stopPropagation();openAcc('${jsa(c.id)}')">Registrar</button>
       ${teamsBtnRow}
-      <button class="actbtn" style="padding:4px 6px" onclick="event.stopPropagation();openEdit('${c.id}')" title="Editar">✏️</button>
-      <button class="actbtn" style="padding:4px 6px;color:var(--red)" onclick="event.stopPropagation();confirmDelete('${c.id}')" title="Eliminar">🗑</button>
+      <button class="actbtn" style="padding:4px 6px" onclick="event.stopPropagation();openEdit('${jsa(c.id)}')" title="Editar">✏️</button>
+      <button class="actbtn" style="padding:4px 6px;color:var(--red)" onclick="event.stopPropagation();confirmDelete('${jsa(c.id)}')" title="Eliminar">🗑</button>
     </span>
   </div>`;
 }
@@ -3385,17 +3519,22 @@ function render(){
 //  ACTION MODAL
 // ══════════════════════════════════════════
 function openAcc(id){
-  caseId=id;selAcc=null;
   const c=cases.find(x=>x.id===id);
-  document.getElementById('m-title').innerHTML=c.estudiante
+  if(!c){showToast('⚠️ El caso '+id+' ya no existe (lo cambiaron en otro equipo)');renderAll();return;}
+  caseId=id;selAcc=null;
+  document.getElementById('m-title').innerHTML=esc(c.estudiante)
     +(c.estudianteAnterior?` <span style="font-size:11px;background:rgba(155,89,255,.15);color:var(--pur);border:1px solid rgba(155,89,255,.3);border-radius:5px;padding:2px 7px;vertical-align:middle">🔄 Reasignado</span>`:'');
-  document.getElementById('m-rad').textContent=c.id+' · '+(c.solucion||'Sin tipo')+' · Ingreso: '+c.fecha;
+  const _sc=getSubColor(c.subestado),_ur=urgLabel(c);
+  document.getElementById('m-rad').innerHTML=esc(c.id)+' · '+esc(c.solucion||'Sin tipo')+' · Ingreso: <span style="white-space:nowrap">'+esc(c.fecha)+'</span>'
+    +'<div style="font-family:\'DM Sans\',sans-serif;font-size:12px;color:var(--txt);margin-top:6px">👥 Usuario: <strong>'+esc(c.usuario||'—')+'</strong></div>'
+    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-family:\'DM Sans\',sans-serif"><span class="sbadge" style="background:'+_sc.bg+';color:'+_sc.col+'">'+esc(c.subestado)+'</span>'
+    +(_ur.lbl?'<span class="urgbadge" style="background:'+_ur.col+';color:'+_ur.txt+';align-self:center">'+_ur.lbl+'</span>':'')+'</div>';
   const correoEst=getCorreoEstudiante(c.estudiante);
   const teamsBtn=correoEst?`<a href="${teamsLink(correoEst)}" target="_blank" style="font-size:11px;color:var(--blu);text-decoration:none;padding:3px 8px;border:1px solid var(--blu);border-radius:6px;margin-left:8px">💬 Abrir Teams</a>`:'';
   document.getElementById('m-info').innerHTML=
-    'Líder: '+(c.lider?gu(c.lider).name:'Sin asignar')+
-    ' · '+dias(c.fecha)+'d en el sistema · '+diasUA(c)+'d sin actividad · Correcciones: '+c.correcciones+teamsBtn
-    +(c.estudianteAnterior?`<br><span style="font-size:10px;color:var(--pur)">Anterior: ${c.estudianteAnterior}</span>`:'');
+    'Líder: '+esc(c.lider?gu(c.lider).name:'Sin asignar')+
+    ' · '+dias(c.fecha)+' días calendario en el sistema · <strong style="color:'+getSem(c).col+'">'+diasUA(c)+' días hábiles sin actividad</strong> · Correcciones: '+c.correcciones+teamsBtn
+    +(c.estudianteAnterior?`<br><span style="font-size:10px;color:var(--pur)">Anterior: ${esc(c.estudianteAnterior)}</span>`:'');
   document.getElementById('probox').classList.remove('vis');
   document.getElementById('pro-lbl').style.display='none';
   document.getElementById('savebtn').disabled=true;
@@ -3418,7 +3557,7 @@ function openAcc(id){
   solSel.innerHTML='<option value="">— sin cambio de tipo —</option>'+SOLUCIONES.map(s=>`<option value="${s}"${s===c.solucion?' selected':''}>${s}</option>`).join('');
   solSel.onchange=()=>{if(solSel.value&&solSel.value!==c.solucion)document.getElementById('savebtn').disabled=false;};
   const lidSel=document.getElementById('m-newlid');
-  lidSel.innerHTML='<option value="">— sin cambio de líder —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${u.id}"${u.id===c.lider?' selected':''}>${u.name}</option>`).join('');
+  lidSel.innerHTML='<option value="">— sin cambio de líder —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${esc(u.id)}"${u.id===c.lider?' selected':''}>${u.name}</option>`).join('');
   lidSel.onchange=()=>{if(lidSel.value&&lidSel.value!==c.lider)document.getElementById('savebtn').disabled=false;};
 
   // alert si en revisión del área
@@ -3450,7 +3589,7 @@ function openAcc(id){
     </div>`;
   } else if(instr&&(c.subestado==='A espera de respuesta de estudiante (primer aviso)'||c.subestado==='Esperando notificación por Teams')){
     alertHtml+=`<div style="background:rgba(0,201,122,.08);border:1px solid rgba(0,201,122,.25);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:11px;color:var(--grn);cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
-      📋 <strong>Ver instrucciones para ${c.solucion}</strong> (clic para expandir)
+      📋 <strong>Ver instrucciones para ${esc(c.solucion)}</strong> (clic para expandir)
     </div>
     <div style="display:none;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:14px;margin-bottom:12px;font-size:11px;white-space:pre-wrap;line-height:1.7;color:var(--txt);position:relative">
       <button class="copybtn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>showToast('✅ Copiado'))">Copiar</button>
@@ -3479,7 +3618,7 @@ function openAcc(id){
       .map(a=>a.id==='respondio'?{...a,label:'✅ Nuevo estudiante notificado — activar caso',icon:'✅'}:a);
 
   document.getElementById('mopts').innerHTML=relevant.map(a=>
-    `<div class="opt" onclick="selAccion('${a.id}')" id="opt-${a.id}" style="border-color:${a.color}20">
+    `<div class="opt" onclick="selAccion('${jsa(a.id)}')" id="opt-${esc(a.id)}" style="border-color:${a.color}20">
       <span class="oic">${a.icon}</span><span>${a.label}</span>
     </div>`).join('');
 
@@ -3544,17 +3683,8 @@ function selAccion(id){
   }
 }
 
-function generarMsgNotificacion(){
-  const tipo=document.getElementById('notif-sol').value;
-  const c=cases.find(x=>x.id===caseId);
-  if(!tipo||!c) return;
-  const n=c.estudiante.split(' ').slice(0,2).join(' ');
-  const r=c.id;
-  const probox=document.getElementById('probox');
-  const lbl=document.getElementById('pro-lbl');
-
-
-  const MSG_GENERAL=(tipo_label)=>`Listo estimado(a) ${n}.
+// ── Mensajes de notificación por tipo de solicitud (usados en el modal y en el catálogo) ──
+function notifMsgGeneral(tipo_label,r,n){return `Listo estimado(a) ${n}.
 
 Con respecto al caso identificado con el radicado ${r}, procede con la elaboración de ${tipo_label}. Tienes máximo 3 días hábiles para enviarme el documento por este medio.
 
@@ -3565,16 +3695,29 @@ Te envío el formato del área. Recuerda que debes mandar el documento con permi
 4. Envía el documento
 
 Quedo atento.
-JUAN MANUEL SANDOVAL · Área Penal`;
+JUAN MANUEL SANDOVAL · Área Penal`;}
 
-  const LABELS={
-    dp:'el Derecho de Petición',
-    concepto:'el Concepto Jurídico',
-    denuncia:'la Denuncia',
-    peticion:'la Petición de Información',
-    conciliacion:'la Solicitud de Conciliación',
-    otro:'el documento correspondiente al caso',
-  };
+const NOTIF_LABELS={
+  dp:'el Derecho de Petición',
+  concepto:'el Concepto Jurídico',
+  denuncia:'la Denuncia',
+  peticion:'la Petición de Información',
+  conciliacion:'la Solicitud de Conciliación',
+  otro:'el documento correspondiente al caso',
+};
+
+function generarMsgNotificacion(){
+  const tipo=document.getElementById('notif-sol').value;
+  const c=cases.find(x=>x.id===caseId);
+  if(!tipo||!c) return;
+  const n=c.estudiante.split(' ').slice(0,2).join(' ');
+  const r=c.id;
+  const probox=document.getElementById('probox');
+  const lbl=document.getElementById('pro-lbl');
+
+
+  const MSG_GENERAL=(tipo_label)=>notifMsgGeneral(tipo_label,r,n);
+  const LABELS=NOTIF_LABELS;
 
   let msg=MSG_GENERAL(LABELS[tipo]||'el documento');
   document.getElementById('protxt').textContent=msg;
@@ -3613,7 +3756,10 @@ function copyReasigMsg(){
 async function saveAcc(){
   if(!caseId)return;
   const c=cases.find(x=>x.id===caseId);
-  const today=new Date().toISOString().split('T')[0];
+  if(!c){showToast('⚠️ El caso ya no existe (¿eliminado en otro equipo?)');cm('mod-accion');return;}
+  const _snap={...c},_hLen=hist.length;
+  const _revertir=()=>{Object.assign(c,_snap);hist.splice(0,hist.length-_hLen);renderAll();};
+  const today=hoyISO();
 
   if(selAcc){
     const a=ACCIONES.find(x=>x.id===selAcc);
@@ -3678,7 +3824,7 @@ async function saveAcc(){
         }
       }
     }
-    await saveC(caseId);
+    if(!(await saveC(caseId))){_revertir();return;}
     hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:caseId,estudiante:c.estudiante,accion:a.label,subestado:c.subestado});
     if(hist.length>300)hist=hist.slice(0,300);
   }
@@ -3688,13 +3834,13 @@ async function saveAcc(){
   const newLid=document.getElementById('m-newlid')?.value;
   let cambiosTxt=[];
   if(newSol&&newSol!==c.solucion){
-    const old=c.solucion;c.solucion=newSol;await saveC(caseId);
+    const old=c.solucion;c.solucion=newSol;if(!(await saveC(caseId))){c.solucion=old;renderAll();return;}
     cambiosTxt.push('Tipo: '+old+' → '+newSol);
     hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:caseId,estudiante:c.estudiante,accion:'Cambio de tipo: '+newSol,subestado:c.subestado});
   }
   if(newLid&&newLid!==c.lider){
     const old=c.lider?gu(c.lider).name:'Sin asignar';
-    c.lider=newLid;await saveC(caseId);
+    const _oldLid=c.lider;c.lider=newLid;if(!(await saveC(caseId))){c.lider=_oldLid;renderAll();return;}
     cambiosTxt.push('Líder: '+old+' → '+gu(newLid).name);
     hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:caseId,estudiante:c.estudiante,accion:'Líder asignado: '+gu(newLid).name,subestado:c.subestado});
   }
@@ -3709,11 +3855,11 @@ async function saveAcc(){
 // ══════════════════════════════════════════
 function openAdd(){
   const ls=document.getElementById('a-lid');
-  ls.innerHTML='<option value="">— Sin asignar por ahora —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+  ls.innerHTML='<option value="">— Sin asignar por ahora —</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${esc(u.id)}">${u.name}</option>`).join('');
   if(cu.id!=='jose') ls.value=cu.id;
   document.getElementById('a-sol').innerHTML=SOLUCIONES.map(s=>`<option>${s}</option>`).join('');
   document.getElementById('a-sub').innerHTML=SUBESTADOS.filter(s=>s!=='Finalizado').map(s=>`<option>${s}</option>`).join('');
-  document.getElementById('a-fec').value=new Date().toISOString().split('T')[0];
+  document.getElementById('a-fec').value=hoyISO();
   document.getElementById('a-rad').value='';document.getElementById('a-est').value='';
   document.getElementById('a-usu').value='';
   document.getElementById('a-per').value=periodoActual();
@@ -3721,7 +3867,7 @@ function openAdd(){
 }
 
 async function saveNew(){
-  const r=document.getElementById('a-rad').value.trim().toUpperCase();
+  const r=document.getElementById('a-rad').value.trim().toUpperCase().replace(/^RADICADO\s*/,'').replace(/\s+/g,'');
   const u=document.getElementById('a-usu').value.trim().toUpperCase();
   const estInput=document.getElementById('a-est');
   const e=estInput.value.trim().toUpperCase();
@@ -3732,9 +3878,13 @@ async function saveNew(){
   const p=document.getElementById('a-per').value;
   if(!r||!e||!s||!sub){showToast('⚠️ Completa los campos obligatorios');return;}
   if(cases.find(c=>c.id===r)){showToast('⚠️ Ya existe ese radicado');return;}
-  const today=new Date().toISOString().split('T')[0];
+  if(!/^SC-\d+$/.test(r)&&!confirm('El radicado "'+r+'" no tiene el formato SC-número. ¿Guardarlo así?')) return;
+  {const{data:ex,error:exErr}=await sb.from('casos').select('id,area,estado').eq('id',r).maybeSingle();
+   if(exErr){showToast('⚠️ No se pudo verificar el radicado: '+exErr.message);return;}
+   if(ex&&!(ex.estado==='NOTIFICADA'&&AREAS_APP.includes(ex.area))){showToast('⚠️ '+r+' ya existe en el área '+ex.area+' ('+ex.estado+'). No se registró.',6000);return;}}
+  const today=hoyISO();
   cases.push({id:r,usuario:u,estudiante:e,lider:l,solucion:s,subestado:sub,fecha:f||today,periodo:p,correcciones:0,fechaUltimaAccion:f||today,estado:'ASIGNADA'});
-  await saveC(r);
+  if(!(await saveC(r))){cases=cases.filter(c=>c.id!==r);return;}
   hist.unshift({ts:new Date().toISOString(),user:cu.name,caseId:r,estudiante:e,accion:'Caso registrado',subestado:sub});
   await saveH();
   // Si viene de una alerta de Emma, marcarla como documentada
@@ -3752,16 +3902,17 @@ async function saveNew(){
 // ══════════════════════════════════════════
 function renderDash(){
   document.getElementById('dash-date').textContent=new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'});
-  const leaders=USERS.filter(u=>u.id!=='jose');
-  const maxCases=Math.max(...USERS.filter(u=>u.id!=='jose').map(l=>activos(cases.filter(c=>c.lider===l.id)).length),1);
+  const leaders=USERS.filter(u=>u.id!=='jose'&&(u.active!==false||activos(cases).some(c=>c.lider===u.id)));
+  const totAct=Math.max(activos(cases).filter(c=>c.lider).length,1);
+  const prom=totAct/Math.max(leaders.length,1);
   document.getElementById('lgrid').innerHTML=leaders.map(l=>{
     const lc=activos(cases.filter(c=>c.lider===l.id));
     const h=lc.filter(needsRespHoy).length;
     const cr=lc.filter(c=>diasUA(c)>=10).length;
     const ok=lc.filter(c=>diasUA(c)<4).length;
-    const pct=Math.round(lc.length/maxCases*100);
-    const loadColor=pct>=80?'#ff3355':pct>=60?'#f0a500':'#00c97a';
-    return `<div class="lcard">
+    const pct=Math.round(lc.length/totAct*100);
+    const loadColor=lc.length>prom*1.3?'#ff3355':lc.length>prom*1.1?'#f0a500':'#00c97a';
+    return `<div class="lcard" role="button" tabindex="0" title="Ver casos de ${l.name}" style="cursor:pointer" onclick="sw('casos');document.getElementById('f-lider').value='${jsa(l.id)}';render()">
       <div class="lhdr">
         <div class="uav" style="width:34px;height:34px;font-size:12px;background:${l.color}20;color:${l.color};border-radius:50%;display:flex;align-items:center;justify-content:center">${l.ini}</div>
         <div><div class="lname">${l.name}</div><div class="lcnt">${lc.length} casos activos</div></div>
@@ -3769,10 +3920,10 @@ function renderDash(){
       <!-- Barra de carga -->
       <div style="margin-bottom:10px">
         <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mut);margin-bottom:4px">
-          <span>Carga de trabajo</span><span style="color:${loadColor};font-weight:600">${pct}%</span>
+          <span>Carga · ${pct}% del área (prom. ${prom.toFixed(1)})</span><span style="color:${loadColor};font-weight:600">${lc.length} casos</span>
         </div>
         <div style="background:var(--bg);border-radius:4px;height:5px;overflow:hidden">
-          <div style="background:${loadColor};width:${pct}%;height:100%;border-radius:4px;transition:width .5s"></div>
+          <div style="background:${loadColor};width:${Math.min(100,Math.round(lc.length/(prom*2)*100))}%;height:100%;border-radius:4px;transition:width .5s"></div>
         </div>
       </div>
       <div class="lstats">
@@ -3803,10 +3954,10 @@ function renderHist(){
       <span class="hts">${new Date(h.ts).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</span>
       <div class="hdot"></div>
       <div>
-        <span style="font-family:'DM Mono',monospace;color:var(--blu);font-size:10px">${h.caseId}</span>
+        <span style="font-family:'DM Mono',monospace;color:var(--blu);font-size:10px">${esc(h.caseId)}</span>
         <span style="color:var(--mut);margin:0 5px">·</span>
-        <span style="font-weight:500">${h.accion}</span>
-        <div style="color:var(--mut);margin-top:2px;font-size:10px">${h.estudiante} · por ${h.user} → ${h.subestado}</div>
+        <span style="font-weight:500">${esc(h.accion)}</span>
+        <div style="color:var(--mut);margin-top:2px;font-size:10px">${esc(h.estudiante)} · por ${esc(h.user)} → ${esc(h.subestado)}</div>
       </div>
     </div>`).join('');
 }
@@ -3815,8 +3966,38 @@ function renderHist(){
 //  HELPERS
 // ══════════════════════════════════════════
 function cm(id){document.getElementById(id).classList.remove('open');}
+document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented) return;
+  if(e.key==='Escape'){
+    const ne=document.getElementById('mod-nuevo-est');
+    if(ne&&ne.style.display==='flex'){ne.style.display='none';e.preventDefault();e.stopImmediatePropagation();return;}
+    const o=[...document.querySelectorAll('.overlay.open')].pop();
+    if(o){o.classList.remove('open');e.preventDefault();e.stopImmediatePropagation();}
+  } else if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k'){
+    if(!cu||document.querySelector('.overlay.open')) return;
+    e.preventDefault();
+    let i=document.querySelector('.vc.on input.srch');
+    if(!i){sw('casos');i=document.getElementById('srch');}
+    if(i){i.focus();i.select();}
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const o=[...document.querySelectorAll('.overlay.open')].pop();if(o){o.classList.remove('open');e.preventDefault();}return;}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.chip,.tr2,.kb-card,.eis-card,.opt,.lcard')){e.preventDefault();e.target.click();}
+});
+new MutationObserver(()=>{document.querySelectorAll('.chip:not([tabindex]),.tr2[onclick]:not([tabindex]),.kb-card:not([tabindex]),.eis-card:not([tabindex]),.opt:not([tabindex])').forEach(el=>{el.tabIndex=0;el.setAttribute('role','button');});}).observe(document.body,{childList:true,subtree:true});
 function showToast(m,dur=3000){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
-function renderAll(){renderStats();render();}
+function renderAll(){
+  render(); // render() ya llama renderStats() y checkAlerts()
+  const v=(document.querySelector('.vc.on')||{}).id;
+  try{
+    if(v==='vc-kanban') renderKanban();
+    else if(v==='vc-eisenhower') renderEisenhower();
+    else if(v==='vc-dashboard') renderDash();
+    else if(v==='vc-todos') renderTodos();
+    else if(v==='vc-historial') renderHist();
+  }catch(e){console.error('renderAll (vista activa):',e);}
+}
 
 // ══════════════════════════════════════════
 //  FINALIZADOS DATA (histórico del Excel)
@@ -3842,7 +4023,7 @@ function renderAnalitica(){
   const ptabs=document.getElementById('periodo-tabs');
   const allPeriodos=['todos',...periodos];
   ptabs.innerHTML=allPeriodos.map(p=>`
-    <button onclick="setAnPeriodo('${p}')" id="pt-${p}" class="tab" style="font-size:11px;padding:4px 12px">${p==='todos'?'Todos los períodos':p}</button>
+    <button onclick="setAnPeriodo('${jsa(p)}')" id="pt-${esc(p)}" class="tab" style="font-size:11px;padding:4px 12px">${esc(p==='todos'?'Todos los períodos':p)}</button>
   `).join('');
   ptabs.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
   const activeTab=document.getElementById('pt-'+anPeriodo);
@@ -4073,7 +4254,7 @@ function renderAnalitica(){
 
   // Fill líder filter
   const lf=document.getElementById('fin-lider');
-  lf.innerHTML='<option value="">Todos los líderes</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${u.id}">${u.name}</option>`).join('');
+  lf.innerHTML='<option value="">Todos los líderes</option>'+USERS.filter(u=>u.id!=='jose').map(u=>`<option value="${esc(u.id)}">${u.name}</option>`).join('');
 
   renderFinTable(fin);
   renderComparativoPeriodos(cases);
@@ -4100,12 +4281,12 @@ function renderFinTable(finList){
     const u=gu(f.lider);
     const durNum=parseInt(dur)||0;
     return `<div class="tr2" style="grid-template-columns:110px 200px 130px 120px 90px 90px 80px;cursor:default">
-      <span class="rad">${f.id}</span>
-      <span style="font-size:11px;font-weight:500">${f.estudiante}</span>
-      <span style="font-size:10px;color:var(--mut);line-height:1.4">${f.solucion}</span>
+      <span class="rad">${esc(f.id)}</span>
+      <span style="font-size:11px;font-weight:500">${esc(f.estudiante)}</span>
+      <span style="font-size:10px;color:var(--mut);line-height:1.4">${esc(f.solucion)}</span>
       <span style="display:flex;align-items:center;gap:5px"><div class="uav" style="width:20px;height:20px;font-size:8px;background:${u.color}20;color:${u.color};border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">${u.ini}</div><span style="font-size:11px">${u.name.split(' ')[0]}</span></span>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${f.periodo||'—'}</span>
-      <span style="font-size:11px;color:var(--mut)">${f.fecha}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${esc(f.periodo||'—')}</span>
+      <span style="font-size:11px;color:var(--mut)">${esc(f.fecha)}</span>
       <span style="font-family:'DM Mono',monospace;font-size:12px;color:${durNum<15?'var(--grn)':durNum<30?'var(--gold)':'var(--red)'}">${dur}</span>
     </div>`;
   }).join('');
@@ -4115,6 +4296,7 @@ function renderFinTable(finList){
 //  EXPORT PDF (print)
 // ══════════════════════════════════════════
 function exportCompromisosPDF(){
+  if(!confirm('Este informe contiene datos personales de estudiantes (Ley 1581 de 2012).\nÚselo solo para fines del Consultorio Jurídico, no lo comparta por canales no institucionales y elimínelo cuando ya no lo necesite.\n\n¿Generar el informe?')) return;
   const total=compromisos.length;
   const comp=compromisos.filter(c=>c.tipo==='compromiso').length;
   const aban=compromisos.filter(c=>c.tipo==='abandono').length;
@@ -4123,16 +4305,17 @@ function exportCompromisosPDF(){
   const noResp=compromisos.filter(c=>c.resp==='no_respondio').length;
 
   const rows=compromisos.map(c=>`<tr>
-    <td>${c.rad}</td>
-    <td>${c.est}</td>
+    <td>${esc(c.rad)}</td>
+    <td>${esc(c.est)}</td>
     <td><span style="color:${c.tipo==='abandono'?'#c0392b':'#d4870a'};font-weight:600">${c.tipo==='abandono'?'🔴 Abandono':'⚠️ Compromiso'}</span></td>
-    <td>${c.fec||'—'}</td>
-    <td>${c.motivo||'—'}</td>
-    <td>${c.por||'—'}</td>
+    <td>${esc(c.fec||'—')}</td>
+    <td>${esc(c.motivo||'—')}</td>
+    <td>${esc(c.por||'—')}</td>
     <td><span style="color:${c.resp==='respondio'?'#27ae60':c.resp==='no_respondio'?'#c0392b':'#d4870a'}">${c.resp==='respondio'?'✅ Respondió':c.resp==='no_respondio'?'❌ No respondió':c.resp==='reasignado'?'🔄 Reasignado':'⏳ Pendiente'}</span></td>
   </tr>`).join('');
 
   const w=window.open('','_blank');
+  if(!w){showToast('⚠️ Permite ventanas emergentes para exportar');return;}
   const ST='<'+'style'+'>';const SE='</'+'style'+'>';
   const SCR='<'+'script'+'>';const SCRE='</'+'script'+'>';
   const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Informe Cartas</title>`
@@ -4141,7 +4324,7 @@ function exportCompromisosPDF(){
     +`<h1>Cartas de Compromiso y Abandono</h1>`
     +`<div class="sub">Consultorio Jurídico CUC · Generado el ${new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'})} · Por ${cu.name}</div>`
     +`<div class="kpis"><div class="kpi"><div class="kpi-label">Total</div><div class="kpi-val">${total}</div><div class="kpi-sub">Cartas registradas</div></div><div class="kpi"><div class="kpi-label">Compromiso</div><div class="kpi-val" style="color:#d4870a">${comp}</div><div class="kpi-sub">${total?Math.round(comp/total*100):0}% del total</div></div><div class="kpi"><div class="kpi-label">Abandono</div><div class="kpi-val" style="color:#c0392b">${aban}</div><div class="kpi-sub">${total?Math.round(aban/total*100):0}% del total</div></div><div class="kpi"><div class="kpi-label">Pendientes</div><div class="kpi-val" style="color:#d4870a">${pend}</div><div class="kpi-sub">Sin respuesta</div></div><div class="kpi"><div class="kpi-label">Respondieron</div><div class="kpi-val" style="color:#27ae60">${resp}</div><div class="kpi-sub">${total?Math.round(resp/total*100):0}% respondió</div></div></div>`
-    +`<h2>Detalle de cartas</h2>`
+    +`<div style="font-size:10px;color:#b00;border:1px solid #b00;padding:6px 10px;border-radius:6px;margin-bottom:12px">CONFIDENCIAL · Contiene datos personales protegidos por la Ley 1581 de 2012. Uso exclusivo del Consultorio Jurídico CUC.</div>`+`<h2>Detalle de cartas</h2>`
     +`<table><thead><tr><th>Radicado</th><th>Estudiante</th><th>Tipo</th><th>Fecha</th><th>Motivo</th><th>Enviada por</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table>`
     +`<div class="footer">Área Penal · Consultorio Jurídico CUC · ${new Date().getFullYear()}</div>`
     +SCR+`window.onload=()=>window.print()`+SCRE
@@ -4151,10 +4334,11 @@ function exportCompromisosPDF(){
 }
 
 function exportPDF(){
-  const fin=cases.filter(c=>c.subestado==='Finalizado');
-  const act=cases.filter(c=>c.subestado!=='Finalizado');
+  const _base=anPeriodo==='todos'?cases:cases.filter(c=>c.periodo===anPeriodo);
+  const fin=_base.filter(c=>c.subestado==='Finalizado');
+  const act=_base.filter(c=>c.subestado!=='Finalizado');
   const total=fin.length+act.length;
-  const pct=Math.round(fin.length/total*100);
+  const pct=total?Math.round(fin.length/total*100):0;
   const durs=fin.filter(f=>f.fechaFin||f.fechaUltimaAccion).map(f=>{const ff=f.fechaFin||f.fechaUltimaAccion;return Math.max(0,Math.floor((new Date(ff)-new Date(f.fecha))/86400000));});
   const avgDur=durs.length?Math.round(durs.reduce((a,b)=>a+b,0)/durs.length):0;
 
@@ -4168,11 +4352,14 @@ function exportPDF(){
     const la=act.filter(a=>a.lider===u.id).length;
     if(lf+la===0) return '';
     return `<tr><td>${u.name}</td><td>${lf+la}</td><td style="color:#059669;font-weight:700">${lf}</td><td style="color:#2563eb">${la}</td></tr>`;
-  }).filter(Boolean).join('');
+  }).filter(Boolean).join('')
+  +(()=>{const sf=fin.filter(f=>!USERS.some(u=>u.id===f.lider&&u.role==='Líder'&&u.active!==false)).length,sa=act.filter(a=>!USERS.some(u=>u.id===a.lider&&u.role==='Líder'&&u.active!==false)).length;
+     return sf+sa?`<tr><td>Sin líder / líder inactivo</td><td>${sf+sa}</td><td style="color:#059669;font-weight:700">${sf}</td><td style="color:#2563eb">${sa}</td></tr>`:'';})();
 
   const img=id=>{const c=document.getElementById(id);return c?c.toDataURL('image/png'):''};
 
   const w=window.open('','_blank');
+  if(!w){showToast('⚠️ Permite ventanas emergentes para exportar');return;}
   const ST='<'+'style'+'>';const SE='</'+'style'+'>';
   const SCR='<'+'script'+'>';const SCRE='</'+'script'+'>';
 
@@ -4190,7 +4377,7 @@ h2{font-size:15px;font-weight:700;margin-bottom:12px;color:#1a1a2e;border-bottom
 table{width:100%;border-collapse:collapse;margin-bottom:8px}
 th{background:#f3f4f6;color:#6b7280;padding:9px 11px;text-align:left;font-size:10px;letter-spacing:.05em;border-bottom:1px solid #e5e7eb}
 td{padding:8px 11px;border-bottom:1px solid #f3f4f6;font-size:12px;color:#374151}
-.chart-img{width:100%;border-radius:8px;border:1px solid #e5e7eb}
+.chart-img{width:100%;border-radius:8px;border:1px solid #e5e7eb;background:#14141b;padding:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .footer{margin-top:32px;font-size:10px;color:#9ca3af;text-align:center;border-top:1px solid #e5e7eb;padding-top:12px}
 @media print{body{padding:18px 22px}.page{page-break-before:always}}
 @page{margin:1.2cm;size:A4}`;
@@ -4201,7 +4388,7 @@ td{padding:8px 11px;border-bottom:1px solid #f3f4f6;font-size:12px;color:#374151
   +`<h1>Área Penal · Informe de Gestión</h1>`
   +`<div class="sub">Consultorio Jurídico CUC · Generado el ${new Date().toLocaleDateString('es-CO',{day:'2-digit',month:'long',year:'numeric'})} · Por ${cu.name}</div>`
   +`<div class="kpis">`
-  +`<div class="kpi"><div class="kl">Total casos</div><div class="kv">${total}</div><div class="ks">Período 2026-1</div></div>`
+  +`<div class="kpi"><div class="kl">Total casos</div><div class="kv">${total}</div><div class="ks">${anPeriodo==='todos'?'Todos los períodos':'Período '+anPeriodo}</div></div>`
   +`<div class="kpi"><div class="kl">Finalizados</div><div class="kv" style="color:#059669">${fin.length}</div><div class="ks">${pct}% de finalización</div></div>`
   +`<div class="kpi"><div class="kl">En curso</div><div class="kv" style="color:#2563eb">${act.length}</div><div class="ks">Casos activos</div></div>`
   +`<div class="kpi"><div class="kl">Tiempo promedio</div><div class="kv" style="color:#d97706">${avgDur}d</div><div class="ks">Ingreso → cierre</div></div>`
@@ -4246,79 +4433,71 @@ function startRealtime(){
   if(dot) dot.style.background='#00c97a';
   if(txt) txt.textContent='En vivo';
 
-  syncInterval=setInterval(async()=>{
+  const tick=async()=>{
+    if(document.hidden||!cu) return;
     try{
-      // 1. Recargar todos los casos y detectar diferencias
-      const{data,error}=await areaFilter(sb.from('casos').select('*')).neq('estado','NOTIFICADA');
+      // 1. Casos del área: aplicar cambios, nuevos y borrados hechos en otros equipos
+      const{data,error}=await selectAll(()=>areaFilter(sb.from('casos').select('*')).neq('estado','NOTIFICADA').order('id'));
       if(!error&&data){
-        let cambiosOtros=0;
+        let cambios=0,nuevos=0;
+        const ahora=Date.now();
+        const reciente=id=>ahora-(localSaved.get(id)||0)<15000;
+        const porId=new Map(cases.map((c,i)=>[c.id,i]));
+        const remotos=new Set();
+        const nombreEst=v=>{let e=v||'';if(e&&(!e.includes(' ')||e.includes('@'))){const m=getEstudianteByUsuario(e.replace('@cuc.edu.co',''));if(m)e=m.nombre;}return e;};
         data.forEach(r=>{
-          const idx=cases.findIndex(c=>c.id===r.id);
-          if(idx>=0){
-            // No pisar si fue guardado localmente hace menos de 15s (race condition)
-            const lastSave=localSaved.get(r.id)||0;
-            if(Date.now()-lastSave<15000) return;
+          remotos.add(r.id);
+          const idx=porId.get(r.id);
+          if(idx!==undefined){
+            if(reciente(r.id)) return; // no pisar lo que se acaba de guardar aquí
             const c=cases[idx];
-            // Normalizar null a '' para comparar correctamente
-            const rLider=r.lider||'';
-            const rSol=r.solucion||'';
-            const rSub=r.subestado||'';
-            const rCorr=r.correcciones||0;
-            const hayCambio=c.subestado!==rSub||c.lider!==rLider||
-               c.solucion!==rSol||c.correcciones!==rCorr;
-            if(hayCambio){
-              cases[idx]={...c,
-                subestado:rSub, lider:rLider,
-                solucion:rSol, correcciones:rCorr,
-                fechaUltimaAccion:r.fecha_ultima_accion||c.fechaUltimaAccion,
-                periodo:r.periodo||periodoActual(), usuario:r.usuario||c.usuario||''
-              };
-              if(rLider!==''&&r.usuario&&r.usuario!==cu.name) cambiosOtros++;
+            const rLider=r.lider||'', rSol=r.solucion||'', rSub=r.subestado||'', rCorr=r.correcciones||0;
+            const rEst=nombreEst(r.estudiante)||c.estudiante;
+            const rFua=r.fecha_ultima_accion||c.fechaUltimaAccion;
+            if(c.subestado!==rSub||(c.lider||'')!==rLider||(c.solucion||'')!==rSol||(c.correcciones||0)!==rCorr||c.estudiante!==rEst||c.fechaUltimaAccion!==rFua){
+              cases[idx]={...c,subestado:rSub,lider:rLider,solucion:rSol,correcciones:rCorr,estudiante:rEst,
+                fechaUltimaAccion:rFua,periodo:r.periodo||c.periodo||periodoActual(),usuario:r.usuario||c.usuario||'',estado:r.estado||c.estado};
+              cambios++;
             }
           } else {
-            // Caso nuevo — solo notificar si apareció DESPUÉS de iniciar sesión
-            let estSync=r.estudiante||'';
-            if(estSync&&(!estSync.includes(' ')||estSync.includes('@'))){
-              const mSync=getEstudianteByUsuario(estSync.replace('@cuc.edu.co',''));
-              if(mSync) estSync=mSync.nombre;
-            }
             cases.push({
-              id:r.id, estudiante:estSync, lider:r.lider||'',
-              solucion:r.solucion, subestado:r.subestado, fecha:r.fecha,
+              id:r.id, estudiante:nombreEst(r.estudiante), lider:r.lider||'',
+              solucion:r.solucion||'', subestado:r.subestado||'Esperando notificación por Teams', fecha:r.fecha||'',
               area:r.area||AREA_DEFAULT, periodo:r.periodo||periodoActual(), correcciones:r.correcciones||0,
-              fechaUltimaAccion:r.fecha_ultima_accion||r.fecha,
+              fechaUltimaAccion:r.fecha_ultima_accion||r.fecha||'',
               estado:r.estado||'ASIGNADA', usuario:r.usuario||''
             });
-            // Solo notificar si es un caso genuinamente nuevo (no estaba al inicio)
-            if(!casesIdsAlInicio.has(r.id)&&r.subestado!=='Finalizado'){
-              showSyncToast('➕ Nuevo caso '+r.id);
-            }
+            nuevos++;
+            if(!casesIdsAlInicio.has(r.id)&&r.subestado!=='Finalizado') showSyncToast('➕ Nuevo caso '+r.id);
             casesIdsAlInicio.add(r.id);
           }
         });
-        if(cambiosOtros>0){
+        const antes=cases.length;
+        cases=cases.filter(c=>remotos.has(c.id)||reciente(c.id));
+        const borrados=antes-cases.length;
+        if(cambios||nuevos||borrados){
           renderAll();
-          showSyncToast('🔄 '+cambiosOtros+' caso'+(cambiosOtros>1?'s actualizados':' actualizado'));
+          if(cambios) showSyncToast('🔄 '+cambios+' caso'+(cambios>1?'s actualizados':' actualizado'));
+          else if(borrados) showSyncToast('🗑 '+borrados+' caso'+(borrados>1?'s eliminados':' eliminado')+' en otro equipo');
         }
       }
 
-      // 2. Verificar historial nuevo (los últimos 3)
+      // 2. Historial nuevo desde la última entrada conocida
+      if(!lastHistId){const{data:hm}=await areaFilter(sb.from('historial').select('id')).order('id',{ascending:false}).limit(1);lastHistId=hm&&hm[0]?hm[0].id:-1;}
       const{data:hNew}=await areaFilter(sb.from('historial').select('*'))
-        .order('id',{ascending:false}).limit(3);
-      if(hNew){
-        let newH=0;
+        .gt('id',lastHistId||0).order('id',{ascending:true}).limit(50);
+      if(hNew&&hNew.length){
+        let ultimo=null;
         hNew.forEach(r=>{
-          if(r.id>lastHistId){
-            lastHistId=Math.max(lastHistId,r.id);
-            const existe=hist.find(h=>h.ts===r.ts&&h.caseId===r.case_id);
-            if(!existe&&r.usuario!==cu.name){
-              hist.unshift({ts:r.ts,user:r.usuario,caseId:r.case_id,
-                estudiante:r.estudiante,accion:r.accion,subestado:r.subestado});
-              newH++;
-              showSyncToast('📋 '+r.usuario+': '+r.case_id+' → '+r.accion);
-            }
+          lastHistId=Math.max(lastHistId||0,r.id);
+          const existe=hist.find(h=>h.ts===r.ts&&h.caseId===r.case_id);
+          if(!existe&&r.usuario!==cu.name){
+            hist.unshift({id:r.id,ts:r.ts,user:r.usuario,caseId:r.case_id,
+              estudiante:r.estudiante,accion:r.accion,subestado:r.subestado});
+            ultimo=r;
           }
         });
+        if(ultimo){showSyncToast('📋 '+ultimo.usuario+': '+ultimo.case_id+' → '+ultimo.accion);if(document.getElementById('vc-historial')?.classList.contains('on'))renderHist();}
       }
 
       if(dot) dot.style.background='#00c97a';
@@ -4327,7 +4506,10 @@ function startRealtime(){
       if(dot){dot.style.background='#f0a500';}
       if(txt) txt.textContent='Reconectando…';
     }
-  }, 8000);
+  };
+  syncInterval=setInterval(tick,8000);
+  // Pausa cuando la pestaña está oculta y se pone al día al volver
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) tick();});
 }
 
 function showSyncToast(msg){
@@ -4348,7 +4530,7 @@ function showSyncToast(msg){
 //  TODOS LOS CASOS
 // ══════════════════════════════════════════
 function renderTodos(){
-  const q=(document.getElementById('todos-srch')?.value||'').toLowerCase();
+  const q=_nb(document.getElementById('todos-srch')?.value||'');
   const estadoFilt=document.getElementById('todos-estado')?.value||'';
   const periodoFilt=document.getElementById('todos-periodo')?.value||'';
 
@@ -4356,11 +4538,7 @@ function renderTodos(){
   let lista=[...cases];
 
   // Filtros
-  if(q) lista=lista.filter(c=>
-    c.id.toLowerCase().includes(q)||
-    (c.usuario||'').toLowerCase().includes(q)||
-    c.estudiante.toLowerCase().includes(q)
-  );
+  if(q) lista=lista.filter(c=>_matchCaso(c,q));
   if(periodoFilt) lista=lista.filter(c=>c.periodo===periodoFilt);
   if(estadoFilt==='activo') lista=lista.filter(c=>c.subestado!=='Finalizado'&&c.subestado!=='Carpeta creada donde Cris');
   else if(estadoFilt==='procesando') lista=lista.filter(c=>c.subestado==='Carpeta creada donde Cris');
@@ -4393,25 +4571,25 @@ function renderTodos(){
   }
 
   el.innerHTML=lista.map(c=>{
-    const u=gu(c.lider||'');
+    const u=guL(c.lider);
     const estadoColor=c.subestado==='Finalizado'?'var(--mut)':c.subestado==='Carpeta creada donde Cris'?'var(--grn)':'var(--gold)';
     const estadoLabel=c.subestado==='Finalizado'?'✅ Finalizado':c.subestado==='Carpeta creada donde Cris'?'📁 Procesando':'⚡ Activo';
     const fechaCorta=c.fecha?c.fecha.slice(5).replace('-','/'):'—';
     // Todos están en BD ahora
     return `<div class="tr2" style="grid-template-columns:110px 75px 185px 155px 135px 120px 70px 75px 75px 50px;align-items:center;cursor:default">
-      <span class="rad">${c.id}</span>
+      <span class="rad">${esc(c.id)}</span>
       <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${fechaCorta}</span>
-      <span style="font-size:11px;font-weight:500">${c.usuario||'—'}</span>
-      <span style="font-size:11px;color:var(--mut)">${c.estudiante}</span>
-      <span style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${c.subestado}">${c.subestado.length>22?c.subestado.slice(0,20)+'…':c.subestado}</span>
-      <span style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${c.solucion||'—'}">${(c.solucion||'—').length>18?(c.solucion||'').slice(0,16)+'…':c.solucion||'—'}</span>
-      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${c.periodo||'—'}</span>
+      <span style="font-size:11px;font-weight:500">${esc(c.usuario||'—')}</span>
+      <span style="font-size:11px;color:var(--mut)">${esc(c.estudiante)}</span>
+      <span style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(c.subestado)}">${esc(c.subestado.length>22?c.subestado.slice(0,20)+'…':c.subestado)}</span>
+      <span style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(c.solucion||'—')}">${esc((c.solucion||'—').length>18?(c.solucion||'').slice(0,16)+'…':c.solucion||'—')}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--mut)">${esc(c.periodo||'—')}</span>
       <span style="display:flex;align-items:center;gap:4px">
         <div class="uav" style="width:20px;height:20px;font-size:8px;background:${u.color}20;color:${u.color};border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">${u.ini}</div>
         <span style="font-size:10px">${u.name.split(' ')[0]}</span>
       </span>
       <span style="font-size:10px;font-weight:600;color:${estadoColor}">${estadoLabel}</span>
-      <span><button class="actbtn" style="padding:4px 7px" onclick="openEdit('${c.id}')" title="Editar">✏️</button></span>
+      <span><button class="actbtn" style="padding:4px 7px" onclick="openEdit('${jsa(c.id)}')" title="Editar">✏️</button></span>
     </div>`;
   }).join('');
 }
@@ -4490,12 +4668,12 @@ async function guardarNuevoEst(){
     } else {
       await sb.from('directorio').upsert({...row},{onConflict:'correo'});
     }
-    DIRECTORIO[nestEditIdx]={...d,...row};
+    DIRECTORIO[nestEditIdx]={...d,...row}; getCorreoEstudiante._c=null;
     showToast('✅ Estudiante actualizado');
   } else {
     const{data,error}=await sb.from('directorio').insert({nombre,correo,usuario,programa,consultorio,profesor,periodo}).select().single();
     if(error){showToast('❌ Error: '+error.message);return;}
-    DIRECTORIO.push({id:data.id,nombre,correo,usuario,programa,consultorio,profesor,periodo});
+    DIRECTORIO.push({id:data.id,nombre,correo,usuario,programa,consultorio,profesor,periodo}); getCorreoEstudiante._c=null;
     showToast('✅ Estudiante agregado');
   }
   document.getElementById('mod-nuevo-est').style.display='none';
@@ -4508,7 +4686,7 @@ async function eliminarEst(idx){
   if(d.id){
     await sb.from('directorio').delete().eq('id',d.id);
   }
-  DIRECTORIO.splice(idx,1);
+  DIRECTORIO.splice(idx,1); getCorreoEstudiante._c=null;
   renderDirectorio();
   showToast('🗑 Estudiante eliminado');
 }
@@ -4526,7 +4704,7 @@ function renderDirectorio(){
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
         <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700">👥 Directorio de estudiantes</div>
         <select class="fsel" id="dir-periodo" onchange="window._dirPeriodo=this.value;renderDirectorio()" style="font-size:12px">
-          ${periodos.map(p=>`<option value="${p}"${p===periodoSel?' selected':''}>${p}</option>`).join('')}
+          ${periodos.map(p=>`<option value="${esc(p)}"${p===periodoSel?' selected':''}>${esc(p)}</option>`).join('')}
         </select>
         <input class="srch" id="dir-srch" placeholder="Buscar por nombre, correo o programa…" oninput="renderDirectorio()" style="flex:1;min-width:180px;max-width:320px">
         <div style="margin-left:auto;display:flex;gap:8px">
@@ -4548,7 +4726,7 @@ function renderDirectorio(){
     // Actualizar selector de períodos si cambió
     const sel=document.getElementById('dir-periodo');
     if(sel){
-      sel.innerHTML=periodos.map(p=>`<option value="${p}"${p===periodoSel?' selected':''}>${p}</option>`).join('');
+      sel.innerHTML=periodos.map(p=>`<option value="${esc(p)}"${p===periodoSel?' selected':''}>${esc(p)}</option>`).join('');
     }
   }
 
@@ -4563,16 +4741,16 @@ function renderDirectorio(){
     const idx=DIRECTORIO.indexOf(d);
     const progColor=d.programa==='Virtual'?'var(--pur)':'var(--blu)';
     const usuario=d.usuario||_u(d.correo);
-    const consLabel=d.consultorio?`<span style="font-size:10px;font-weight:600;color:var(--acc)">${d.consultorio}</span>`:`<span style="color:var(--bd)">—</span>`;
+    const consLabel=d.consultorio?`<span style="font-size:10px;font-weight:600;color:var(--acc)">${esc(d.consultorio)}</span>`:`<span style="color:var(--bd)">—</span>`;
     const perLabel=d.periodo||periodoActual();
     const profLabel=d.profesor||'—';
     return `<div class="tr2" style="grid-template-columns:2fr 1.2fr 2fr 1fr 1fr 60px 80px">
-      <span style="font-size:12px;font-weight:500">${d.nombre}</span>
-      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--acc)">${usuario}</span>
-      <span style="font-size:11px;color:var(--mut)">${d.correo}</span>
-      <span><span style="font-size:10px;border:1px solid ${progColor};color:${progColor};border-radius:5px;padding:2px 7px">${d.programa||'—'}</span></span>
-      <span style="font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${profLabel}">${profLabel}</span>
-      <span style="font-size:10px;color:var(--mut);text-align:center">${perLabel}</span>
+      <span style="font-size:12px;font-weight:500">${esc(d.nombre)}</span>
+      <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--acc)">${esc(usuario)}</span>
+      <span style="font-size:11px;color:var(--mut)">${esc(d.correo)}</span>
+      <span><span style="font-size:10px;border:1px solid ${progColor};color:${progColor};border-radius:5px;padding:2px 7px">${esc(d.programa||'—')}</span></span>
+      <span style="font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(profLabel)}">${esc(profLabel)}</span>
+      <span style="font-size:10px;color:var(--mut);text-align:center">${esc(perLabel)}</span>
       <span style="display:flex;gap:4px">
         <button class="actbtn" onclick="editarEst(${idx})" title="Editar" style="padding:3px 6px">✏️</button>
         <button class="actbtn" onclick="eliminarEst(${idx})" title="Eliminar" style="padding:3px 6px;color:var(--red)">✕</button>
@@ -4595,10 +4773,10 @@ function detectarDuplicados(){
   box.innerHTML=`<div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px">⚠️ ${dupes.length} correo${dupes.length>1?'s':''} con nombres distintos — posibles duplicados</div>`
     +dupes.map(([correo,arr])=>`
       <div style="margin-bottom:8px;padding:8px 10px;background:var(--s2);border-radius:8px">
-        <div style="font-size:10px;color:var(--mut);margin-bottom:5px">${correo}</div>
+        <div style="font-size:10px;color:var(--mut);margin-bottom:5px">${esc(correo)}</div>
         ${arr.map(e=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
-          <span style="font-size:11px;flex:1">${e.nombre}</span>
-          <button class="actbtn" onclick="fusionarEst(${e.idx},'${correo}')" style="font-size:10px;padding:2px 8px;background:rgba(240,165,0,.15);color:var(--gold);border-color:rgba(240,165,0,.3)">Mantener este</button>
+          <span style="font-size:11px;flex:1">${esc(e.nombre)}</span>
+          <button class="actbtn" onclick="fusionarEst(${e.idx},'${jsa(correo)}')" style="font-size:10px;padding:2px 8px;background:rgba(240,165,0,.15);color:var(--gold);border-color:rgba(240,165,0,.3)">Mantener este</button>
         </div>`).join('')}
       </div>`).join('');
 }
@@ -4606,7 +4784,7 @@ function detectarDuplicados(){
 function fusionarEst(idxMantener, correo){
   // Quedar solo con el seleccionado para ese correo
   const mantener=DIRECTORIO[idxMantener];
-  DIRECTORIO=DIRECTORIO.filter((d,i)=>d.correo!==correo||i===idxMantener);
+  DIRECTORIO=DIRECTORIO.filter((d,i)=>d.correo!==correo||i===idxMantener); getCorreoEstudiante._c=null;
   saveDirectorio();
   renderDirectorio();
   showToast(`✅ Fusionado — queda: ${mantener.nombre}`);
@@ -4728,6 +4906,7 @@ async function procesarFilasDirectorio(rows){
 }
 
 async function importarDirectorioPDF(file){
+  showToast('⚠️ Importación por PDF deshabilitada: use el Excel del directorio');return;
   try{
     const base64=await new Promise((res,rej)=>{
       const r=new FileReader();
@@ -4785,7 +4964,7 @@ function guardarRecordatorio(){
   showToast('⏰ Recordatorio guardado para el '+fecha);
 }
 function checkRecordatorios(){
-  const hoy=new Date().toISOString().split('T')[0];
+  const hoy=hoyISO();
   const recs=loadRecs().filter(r=>!r.hecho&&r.fecha<=hoy&&r.user===cu?.id);
   recs.forEach(r=>{
     const c=cases.find(x=>x.id===r.caseId);
@@ -4804,7 +4983,7 @@ function verPerfilEstudiante(nombre){
   const finEst=casosEst.filter(c=>c.subestado==='Finalizado');
   document.getElementById('ep-nombre').textContent=nombre;
   document.getElementById('ep-info').innerHTML=
-    (d?`${d.correo} · ${d.programa}`:'Sin correo registrado')+
+    (d?`${esc(d.correo)} · ${esc(d.programa)}`:'Sin correo registrado')+
     ` · <span style="color:var(--grn)">${finEst.length} finalizado${finEst.length!==1?'s':''}</span>`+
     (actEst.length?` · <span style="color:var(--gold)">${actEst.length} activo${actEst.length!==1?'s':''}</span>`:'');
   document.getElementById('ep-body').innerHTML=casosEst.length===0
@@ -4812,10 +4991,10 @@ function verPerfilEstudiante(nombre){
     :casosEst.sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).map(c=>{
       const fin=c.subestado==='Finalizado';
       return `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)">
-        <span class="rad">${c.id}</span>
-        <span style="flex:1;font-size:11px;color:var(--mut)">${c.solucion}</span>
-        <span style="font-size:10px;color:var(--mut)">${c.fecha}</span>
-        <span style="font-size:11px;font-weight:600;color:${fin?'var(--grn)':'var(--gold)'}">${fin?'✓ Finalizado':c.subestado.split('(')[0].trim().slice(0,20)}</span>
+        <span class="rad">${esc(c.id)}</span>
+        <span style="flex:1;font-size:11px;color:var(--mut)">${esc(c.solucion)}</span>
+        <span style="font-size:10px;color:var(--mut)">${esc(c.fecha)}</span>
+        <span style="font-size:11px;font-weight:600;color:${fin?'var(--grn)':'var(--gold)'}">${esc(fin?'✓ Finalizado':c.subestado.split('(')[0].trim().slice(0,20))}</span>
       </div>`;
     }).join('');
   document.getElementById('mod-est-perfil').classList.add('open');
@@ -4840,9 +5019,9 @@ function renderComparativoPeriodos(allCases){
   const k1=kpi(p1),k2=kpi(p2);
   const diff=(a,b,inv=false)=>{const d=b-a;if(!d)return`<span style="color:var(--mut)">—</span>`;const ok=inv?d<0:d>0;return`<span style="font-weight:700;color:${ok?'var(--grn)':'var(--red)'}">${d>0?'+':''}${d}</span>`;};
   const rows=[['Total casos',k1.total,k2.total,false],['Finalizados',k1.fin,k2.fin,false],['% finalización',k1.pct+'%',k2.pct+'%',false,k2.pct-k1.pct],['Tiempo promedio (días)',k1.avg,k2.avg,true],['Total correcciones',k1.corrs,k2.corrs,true]];
-  el.innerHTML=`<div class="an-ctitle">Comparativo ${p1} vs ${p2}</div>
+  el.innerHTML=`<div class="an-ctitle">Comparativo ${esc(p1)} vs ${esc(p2)}</div>
     <div style="font-size:11px">
-      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--bd);padding:5px 0;color:var(--mut)"><span>Métrica</span><span style="text-align:center">${p1}</span><span style="text-align:center">${p2}</span><span style="text-align:center">Δ</span></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--bd);padding:5px 0;color:var(--mut)"><span>Métrica</span><span style="text-align:center">${esc(p1)}</span><span style="text-align:center">${esc(p2)}</span><span style="text-align:center">Δ</span></div>
       ${rows.map(([lbl,v1,v2,inv,dv])=>`<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;padding:7px 0;border-bottom:1px solid var(--bd);align-items:center"><span style="color:var(--txt)">${lbl}</span><span style="text-align:center;font-family:'DM Mono',monospace;color:var(--mut)">${v1}</span><span style="text-align:center;font-family:'DM Mono',monospace;font-weight:600">${v2}</span><span style="text-align:center">${diff(typeof v1==='number'?v1:parseInt(v1),typeof v2==='number'?v2:parseInt(v2),inv)}</span></div>`).join('')}
     </div>`;
 }
@@ -4860,11 +5039,13 @@ async function loadOtrasAreas(){
   otrasAreasCache=[...(d1||[]),...(d2||[])];
 }
 
-async function renderOtrasAreas(){
+async function renderOtrasAreas(soloFiltro){
   const el=document.getElementById('vc-otras-areas');
   if(!el) return;
-  el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--mut)">Cargando…</div>`;
-  await loadOtrasAreas();
+  if(!soloFiltro||!otrasAreasCache.length){
+    el.innerHTML=`<div style="text-align:center;padding:40px;color:var(--mut)">Cargando…</div>`;
+    await loadOtrasAreas();
+  }
 
   const areas=[...new Set(otrasAreasCache.map(c=>c.area).filter(Boolean))].sort();
   const total=otrasAreasCache.length;
@@ -4908,12 +5089,12 @@ async function renderOtrasAreas(){
         <div style="font-size:11px;color:var(--mut)">Solo consulta · Sin acciones · Se actualiza con cada importación</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <select class="fsel" style="font-size:11px" onchange="otrasAreasFiltro.area=this.value;renderOtrasAreas()">
+        <select class="fsel" style="font-size:11px" onchange="otrasAreasFiltro.area=this.value;renderOtrasAreas(true)">
           <option value="">Todas las áreas</option>
-          ${areas.map(a=>`<option value="${a}"${a===otrasAreasFiltro.area?' selected':''}>${a}</option>`).join('')}
+          ${areas.map(a=>`<option value="${esc(a)}"${a===otrasAreasFiltro.area?' selected':''}>${esc(a)}</option>`).join('')}
         </select>
-        <input class="srch" placeholder="Buscar radicado o usuario…" value="${otrasAreasFiltro.busq}"
-          oninput="otrasAreasFiltro.busq=this.value;renderOtrasAreas()" style="max-width:240px">
+        <input class="srch" id="oa-srch" placeholder="Buscar radicado o usuario…" value="${otrasAreasFiltro.busq.replace(/"/g,'&quot;')}"
+          oninput="otrasAreasFiltro.busq=this.value;renderOtrasAreas(true).then(()=>{const i=document.getElementById('oa-srch');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length);}})" style="max-width:240px">
         <label class="btnsec" style="cursor:pointer;font-size:12px;padding:6px 14px">
           📥 Importar desde Emma
           <input type="file" accept=".xlsx,.xls" style="display:none" onchange="importarOtrasAreas(this)">
@@ -4951,7 +5132,7 @@ async function renderOtrasAreas(){
           const pct=v.total?Math.round(v.fin/v.total*100):0;
           const col=getAreaColor(a);
           return `<div style="display:flex;align-items:center;gap:10px">
-            <span style="font-size:11px;color:var(--mut);width:100px">${a}</span>
+            <span style="font-size:11px;color:var(--mut);width:100px">${esc(a)}</span>
             <div style="flex:1;background:var(--s2);border-radius:4px;height:8px;overflow:hidden">
               <div style="width:${pct}%;height:100%;background:${col};transition:width .4s"></div>
             </div>
@@ -4972,11 +5153,11 @@ async function renderOtrasAreas(){
           const esFinFila=(c.estado||'').toLowerCase().includes('finaliz');
           const col=getAreaColor(c.area);
           return `<div class="tr2" style="grid-template-columns:120px 1fr 110px 100px 140px;cursor:default">
-            <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--blu)">${c.id}</span>
-            <span style="font-size:12px;font-weight:500">${c.usuario||'—'}</span>
-            <span><span style="font-size:10px;border:1px solid ${col};color:${col};border-radius:5px;padding:2px 6px;white-space:nowrap">${c.area||'—'}</span></span>
-            <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--mut)">${(c.fecha||'—').split('T')[0]}</span>
-            <span style="font-size:11px;font-weight:600;color:${esFinFila?'var(--grn)':'var(--gold)'}">${c.estado||'—'}</span>
+            <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--blu)">${esc(c.id)}</span>
+            <span style="font-size:12px;font-weight:500">${esc(c.usuario||'—')}</span>
+            <span><span style="font-size:10px;border:1px solid ${col};color:${col};border-radius:5px;padding:2px 6px;white-space:nowrap">${esc(c.area||'—')}</span></span>
+            <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--mut)">${esc((c.fecha||'—').split('T')[0])}</span>
+            <span style="font-size:11px;font-weight:600;color:${esFinFila?'var(--grn)':'var(--gold)'}">${esc(c.estado||'—')}</span>
           </div>`;
         }).join('')}
     </div>
@@ -5027,16 +5208,16 @@ function renderNoticias(){
     <div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:10px;display:flex;gap:16px;align-items:flex-start">
       <div style="flex:1">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap">
-          <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--acc)">${n.id}</span>
-          <span style="font-size:10px;padding:2px 9px;border-radius:8px;background:var(--acc)20;color:var(--acc);font-weight:600">${n.area||'PENAL'}</span>
-          <span style="font-size:11px;color:var(--mut)">${n.fecha||''}</span>
+          <span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--acc)">${esc(n.id)}</span>
+          <span style="font-size:10px;padding:2px 9px;border-radius:8px;background:var(--acc)20;color:var(--acc);font-weight:600">${esc(n.area||'PENAL')}</span>
+          <span style="font-size:11px;color:var(--mut)">${esc(n.fecha||'')}</span>
         </div>
-        <div style="font-size:13px;color:var(--txt);margin-bottom:4px">${n.estudiante||n.usuario||'Sin nombre'}</div>
+        <div style="font-size:13px;color:var(--txt);margin-bottom:4px">${esc(n.estudiante||n.usuario||'Sin nombre')}</div>
         <div style="font-size:11px;color:var(--mut)">Detectado en importación Emma · pendiente de asignar a un líder</div>
       </div>
       <div style="display:flex;gap:8px;flex-shrink:0">
-        <button class="btnadd" onclick="registrarNoticia('${n.id}')" style="font-size:11px;padding:5px 12px">➕ Registrar</button>
-        <button class="btnout" onclick="descartarNoticia('${n.id}')" style="font-size:11px;padding:5px 12px">✕ Descartar</button>
+        <button class="btnadd" onclick="registrarNoticia('${jsa(n.id)}')" style="font-size:11px;padding:5px 12px">➕ Registrar</button>
+        <button class="btnout" onclick="descartarNoticia('${jsa(n.id)}')" style="font-size:11px;padding:5px 12px">✕ Descartar</button>
       </div>
     </div>
   `).join('');
@@ -5209,57 +5390,113 @@ function renderProformas(){
     },
   ];
 
-  const MUESTRA={
-    r:'[RADICADO]', n:'[NOMBRE ESTUDIANTE]', u:'[NOMBRE USUARIO]',
-    usuario:'[NOMBRE USUARIO]'
-  };
-
-  const MSG={
-    notificacion:      ()=>PROFORMAS.notificacion(MUESTRA.r,MUESTRA.n),
-    aprobado_doc:      ()=>PROFORMAS.aprobado_doc(MUESTRA.r,MUESTRA.n),
-    reasignacion:      ()=>PROFORMAS.reasignacion(MUESTRA.r,MUESTRA.n),
-    reasignacion_nuevo:()=>PROFORMAS.reasignacion_nuevo(MUESTRA.r,MUESTRA.n),
-    notificacion_manual:()=>PROFORMAS.notificacion(MUESTRA.r,MUESTRA.n),
-    cargue_emma:       ()=>PROFORMAS.cargue_emma(MUESTRA.r,MUESTRA.n),
-  };
-
-  el.innerHTML=`
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
-      <div>
-        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700">📋 Catálogo de mensajes del sistema</div>
-        <div style="font-size:11px;color:var(--mut)">Todos los mensajes automáticos · cuándo aparecen · qué hacen</div>
-      </div>
-      <div style="font-size:11px;color:var(--mut)">${CATALOGO.filter(p=>p.activo).length} mensajes activos</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      ${CATALOGO.map(p=>{
-        let msgTxt='';
-        try{ msgTxt=MSG[p.id]?MSG[p.id]():''; }catch(e){}
-        return `
-        <div style="background:var(--s1);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden">
+  const R='[RADICADO]',N='[NOMBRE ESTUDIANTE]',U='[NOMBRE USUARIO]';
+  const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const call=fn=>{try{return fn(R,N,U)||'';}catch(e){return '';}};
+  const cap=t=>t.replace(/^(el|la|los|las)\s+/i,'').replace(/^./,x=>x.toUpperCase());
+  const SA_NOMBRES={deudas:'Cobro de deudas',transito:'Accidente de tránsito',arrendamiento:'Arrendamiento',consumidor:'Consumidor',compraventa:'Compraventa entre personas',inmobiliario:'Tema inmobiliario (constructora)'};
+  const grupos=[];
+  // 1. Mensajes generales del flujo (catálogo + cualquier proforma que no estuviera listada)
+  const vistos=new Set(['sa_notif_estudiante']);
+  const gen=[];
+  CATALOGO.filter(p=>p.activo).forEach(p=>{
+    const key=p.id==='notificacion_manual'?'notificacion':p.id;
+    vistos.add(p.id);vistos.add(key);
+    if(p.id==='sa_notif_estudiante'||!PROFORMAS[key]) return;
+    gen.push({...p,txt:call(PROFORMAS[key])});
+  });
+  Object.keys(PROFORMAS).forEach(k=>{
+    if(vistos.has(k)) return;
+    const acc=ACCIONES.find(a=>a.pro===k);
+    gen.push({id:k,nombre:acc?acc.label:k,cuando:acc?`Acción "${acc.label}"`:'Mensaje automático del flujo',
+      etapa:'⏱ Seguimiento',color:acc?acc.color:'var(--mut)',desc:'',txt:call(PROFORMAS[k])});
+  });
+  grupos.push({id:'generales',titulo:'Mensajes generales del flujo',items:gen});
+  // 2. Notificación del caso según el tipo de solicitud
+  const notif=[];
+  if(typeof NOTIF_LABELS!=='undefined'){
+    Object.entries(NOTIF_LABELS).forEach(([k,l])=>notif.push({id:'notif_'+k,nombre:'Notificación — '+cap(l),
+      cuando:'Acción "Notificó el caso" → tipo de solicitud seleccionado',etapa:'📢 Notificación',color:'var(--blu)',
+      desc:'',txt:(()=>{try{return notifMsgGeneral(l,R,N);}catch(e){return '';}})()}));
+  }
+  if(typeof NOTIF_SA_MSGS!=='undefined'){
+    Object.entries(NOTIF_SA_MSGS).forEach(([k,fn])=>notif.push({id:'notif_sa_'+k,nombre:'Notificación SA — '+(SA_NOMBRES[k]||k),
+      cuando:'Acción "Notificó el caso" → Solicitud de audiencia → '+(SA_NOMBRES[k]||k),etapa:'📢 Notificación SA',color:'var(--pur)',
+      desc:'',txt:call(fn)}));
+  }
+  if(notif.length) grupos.push({id:'notificacion',titulo:'Notificación por tipo de solicitud',items:notif});
+  // 3. SA: mensaje para reenviar al usuario, por tipo de conciliación
+  if(typeof saMsgsUsuario==='function'&&AREA_DEFAULT==='COMERCIAL'){
+    let m={};try{m=saMsgsUsuario(N,R,U)||{};}catch(e){}
+    const sa=Object.entries(m).map(([k,t])=>({id:'sa_usu_'+k,nombre:'SA para el usuario — '+(SA_NOMBRES[k]||k),
+      cuando:'Caso SA en "Esperando notificación" → el líder elige el tipo de conciliación',etapa:'📢 Inicio SA',color:'var(--pur)',desc:'',txt:t}));
+    if(sa.length) grupos.push({id:'sa',titulo:'Solicitud de audiencia — mensaje al usuario por tipo',items:sa});
+  }
+  // 4. Instrucciones por tipo de caso
+  if(typeof INSTRUCCIONES!=='undefined'){
+    const ins=Object.entries(INSTRUCCIONES).filter(([k])=>SOLUCIONES.includes(k)).map(([k,t])=>({id:'instr_'+k,nombre:'Instrucciones — '+k,
+      cuando:'Al abrir un caso de tipo "'+k+'" en notificación o primer aviso',etapa:'📋 Instrucciones',color:'var(--grn)',desc:'',txt:t}));
+    const sinMsg=SOLUCIONES.filter(k=>!INSTRUCCIONES[k]&&!/^(Por definir|Otro|Otros)$/.test(k));
+    if(ins.length||sinMsg.length) grupos.push({id:'instrucciones',titulo:'Instrucciones por tipo de caso',items:ins,sinMsg});
+  }
+  const total=grupos.reduce((a,g)=>a+g.items.length,0);
+  const item=p=>`
+        <div class="pf-item" data-q="${esc((p.nombre+' '+p.cuando+' '+p.txt).toLowerCase())}" style="background:var(--s1);border:0.5px solid var(--bd);border-radius:12px;overflow:hidden">
           <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
             <div style="width:3px;height:36px;background:${p.color};border-radius:2px;flex-shrink:0"></div>
             <div style="flex:1;min-width:0">
-              <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:3px">${p.nombre}</div>
-              <div style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.cuando}</div>
+              <div style="font-size:13px;font-weight:600;color:var(--txt);margin-bottom:3px">${esc(p.nombre)}</div>
+              <div style="font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.cuando)}</div>
             </div>
             <span style="font-size:10px;background:${p.color}18;color:${p.color};border:0.5px solid ${p.color}40;padding:2px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0">${p.etapa}</span>
           </div>
           <div style="display:none;border-top:0.5px solid var(--bd)">
-            <div style="padding:12px 16px;font-size:12px;color:var(--mut);line-height:1.6">${p.desc}</div>
-            ${msgTxt?`<div style="margin:0 16px 16px;position:relative">
+            ${p.desc?`<div style="padding:12px 16px;font-size:12px;color:var(--mut);line-height:1.6">${esc(p.desc)}</div>`:''}
+            ${p.txt?`<div style="margin:12px 16px 16px;position:relative">
               <button class="copybtn" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>showToast('✅ Copiado'))">Copiar</button>
-              <div style="background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:14px;font-size:11px;white-space:pre-wrap;line-height:1.7;color:var(--txt);max-height:320px;overflow-y:auto">${msgTxt}</div>
-            </div>`:''}
+              <div style="background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:14px;font-size:11px;white-space:pre-wrap;line-height:1.7;color:var(--txt);max-height:320px;overflow-y:auto">${esc(p.txt)}</div>
+            </div>`:'<div style="padding:12px 16px;font-size:11px;color:var(--mut)">Sin texto de mensaje.</div>'}
           </div>
         </div>`;
-      }).join('')}
-    </div>`;
+  el.innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700">📋 Catálogo de mensajes del sistema</div>
+        <div style="font-size:11px;color:var(--mut)">Todos los mensajes · generales y por tipo de solicitud · clic para ver y copiar</div>
+      </div>
+      <div style="font-size:11px;color:var(--mut)">${total} mensajes</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      <input class="fi" id="pf-q" placeholder="🔍 Buscar mensaje (ej. tutela, tránsito, 2do aviso)…" oninput="filtrarProformas()" style="flex:1;min-width:220px">
+      <select class="fsel" id="pf-g" onchange="filtrarProformas()" style="width:auto">
+        <option value="">Todas las secciones</option>
+        ${grupos.map(g=>`<option value="${esc(g.id)}">${esc(g.titulo)} (${g.items.length})</option>`).join('')}
+      </select>
+    </div>
+    ${grupos.map(g=>`
+      <div class="pf-grupo" data-g="${esc(g.id)}" style="margin-bottom:22px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">${esc(g.titulo)} · ${g.items.length}</div>
+        <div style="display:flex;flex-direction:column;gap:10px">${g.items.map(item).join('')}</div>
+        ${g.sinMsg&&g.sinMsg.length?`<div style="margin-top:10px;font-size:11px;color:var(--gold);background:rgba(240,165,0,.08);border:0.5px solid rgba(240,165,0,.3);border-radius:8px;padding:10px 12px">⚠️ Tipos de solicitud sin instrucciones propias todavía: ${g.sinMsg.map(esc).join(' · ')}</div>`:''}
+      </div>`).join('')}`;
+}
+function filtrarProformas(){
+  const q=(document.getElementById('pf-q')?.value||'').toLowerCase().trim();
+  const g=document.getElementById('pf-g')?.value||'';
+  document.querySelectorAll('#vc-proformas .pf-grupo').forEach(gr=>{
+    const okG=!g||gr.dataset.g===g;
+    let vis=0;
+    gr.querySelectorAll('.pf-item').forEach(it=>{const ok=okG&&(!q||it.dataset.q.includes(q));it.style.display=ok?'':'none';if(ok)vis++;});
+    gr.style.display=vis||(okG&&!q)?'':'none';
+  });
 }
 (async()=>{
-  await Promise.all([loadC(), loadDirectorio()]);
   renderLogin();
   loadEmmaAlerts();
+  try{ await loadDirectorio(); }catch(e){}
+  // Precarga: el directorio va primero para convertir usuarios Emma en nombres; doLogin reutiliza esta misma descarga
+  window._precargaCasos=loadC(); window._precargaTs=Date.now();
+  try{ const pre=await window._precargaCasos; if(!cu){ cases=pre; renderLogin(); } }catch(e){}
 })();
 
 </script>
